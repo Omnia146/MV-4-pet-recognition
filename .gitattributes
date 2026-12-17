@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.npy binary
+*.png binary
+*.pdf binary
+*.pt binary
+*.jpg binary

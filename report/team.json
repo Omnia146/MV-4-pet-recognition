@@ -1,0 +1,10 @@
+{
+  "members": [
+    {"name": "Member 1 (TODO)", "id": "", "contributions": "data download, splits, preprocessing module and Table 1.1 experiments"},
+    {"name": "Member 2 (TODO)", "id": "", "contributions": "colour and texture descriptors (LBP, GLCM), their unit tests and figures"},
+    {"name": "Member 3 (TODO)", "id": "", "contributions": "HOG / pooled HOG, DeiT backbone extraction, feature matrices and feature dictionary"},
+    {"name": "Member 4 (TODO)", "id": "", "contributions": "Bag of Visual Words, mRMR selection, Table 1.4 and cost table"},
+    {"name": "Member 5 (TODO)", "id": "", "contributions": "1-NN / K-NN implementation, grid search, confusion matrices, report assembly"}
+  ],
+  "note": "Edit this file with the real names, IDs and contributions before building the reports."
+}
