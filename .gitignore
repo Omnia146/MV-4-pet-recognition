@@ -19,3 +19,7 @@ results/_tmp/
 # OS
 Thumbs.db
 .DS_Store
+
+# packaging
+src/*.egg-info/
+

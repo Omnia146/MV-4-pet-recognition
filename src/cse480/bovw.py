@@ -37,12 +37,11 @@ def sift_descriptors(gray: np.ndarray, max_per_image: int | None = None) -> tupl
 
 
 def build_vocabulary(descriptors: np.ndarray, k: int, seed: int = SEED) -> np.ndarray:
-    """k-means centres (k, 128) from stacked TRAIN descriptors."""
-    from sklearn.cluster import MiniBatchKMeans
+    """k-means centres (k, 128) from stacked TRAIN descriptors (in-house k-means++ / Lloyd, NumPy)."""
+    from .clustering import kmeans
 
-    km = MiniBatchKMeans(n_clusters=k, random_state=seed, batch_size=4096, n_init=3, max_iter=200, reassignment_ratio=0.01)
-    km.fit(descriptors)
-    return km.cluster_centers_.astype(np.float32)
+    centres, _ = kmeans(descriptors, k, n_init=3, max_iter=100, seed=seed, sample=200_000)
+    return centres.astype(np.float32)
 
 
 def nearest_words(des: np.ndarray, vocab: np.ndarray, chunk: int = 4096) -> np.ndarray:

@@ -1,5 +1,0 @@
-Metadata-Version: 2.4
-Name: cse480
-Version: 0.1.0
-Summary: CSE480 Machine Vision project: Oxford-IIIT Pet features, nearest-neighbour, fine-tuning and segmentation
-Requires-Python: >=3.11

@@ -35,9 +35,9 @@ def main() -> None:
     method = {e["name"]: e["method"] for e in fd["features"]}
     knn_cfg = load_json("knn_choice")["all"]
     K, metric = knn_cfg["K"], knn_cfg["metric"]
-    rows, selected_all, curve = [], {}, {}
+    rows, selected_all, curve, impl = [], {}, {}, None
     for k in KS:
-        cols, seconds, relevance, _ = run_mrmr(Xtr, ytr, names, k)
+        cols, seconds, relevance, impl = run_mrmr(Xtr, ytr, names, k)
         s = Standardiser().fit(Xtr[:, cols])
         Ztr, Zva, Zte = s.transform(Xtr[:, cols]), s.transform(Xva[:, cols]), s.transform(Xte[:, cols])
         p1_va = knn_predict(Ztr, ytr, Zva, 1, "euclidean", NUM_CLASSES)
@@ -57,12 +57,12 @@ def main() -> None:
         }
         rows.append(row)
         curve[k] = row["val_acc_knn"]
-        selected_all[k] = [{"rank": r + 1, "index": int(c), "name": names[c], "family": family[names[c]], "relevance_F": float(relevance[names[c]])} for r, c in enumerate(cols)]
+        selected_all[k] = [{"rank": r + 1, "index": int(c), "name": names[c], "family": family[names[c]], "relevance_F": float(relevance.get(names[c], 0.0))} for r, c in enumerate(cols)]
         print(f"k={k:3d}  {seconds:6.1f}s  1NN val={row['val_acc_1nn']:.4f}  KNN val={row['val_acc_knn']:.4f} test={row['test_acc_knn']:.4f}  {dict(by_method)}")
     df = pd.DataFrame(rows)
     save_table(df, "table_1_4_mrmr")
     best_k = int(df.iloc[int(df["val_acc_knn"].idxmax())]["k"])
-    save_json({"info": mrmr_info(), "chosen_k": best_k, "knn_setting": knn_cfg, "selected": selected_all}, "mrmr_selection")
+    save_json({"info": mrmr_info(), "implementation_used": impl, "chosen_k": best_k, "knn_setting": knn_cfg, "selected": selected_all}, "mrmr_selection")
     viz.lines_vs_k({"ALL + mRMR, K-NN": curve, "ALL + mRMR, 1-NN": {r["k"]: r["val_acc_1nn"] for r in rows}}, "fig_1_val_acc_vs_k_mrmr", xlabel="k selected features", title="VAL accuracy vs number of mRMR-selected features")
 
 

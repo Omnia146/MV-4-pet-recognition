@@ -43,22 +43,31 @@ def read_official_list(name: str) -> tuple[list[str], np.ndarray]:
 
 def make_splits(val_fraction: float = VAL_FRACTION, seed: int = SEED, force: bool = False) -> dict[str, int]:
     """Create ``splits/{train,val,test}.txt`` (stratified by breed). Returns the sizes."""
-    from sklearn.model_selection import StratifiedShuffleSplit
-
     if not force and all((SPLITS_DIR / f"{s}.txt").exists() for s in SPLIT_NAMES):
         return {s: len(load_split(s)[0]) for s in SPLIT_NAMES}
 
     trainval_ids, trainval_y = read_official_list("trainval")
     test_ids, test_y = read_official_list("test")
 
-    splitter = StratifiedShuffleSplit(n_splits=1, test_size=val_fraction, random_state=seed)
-    train_idx, val_idx = next(splitter.split(np.zeros(len(trainval_y)), trainval_y))
-    train_idx, val_idx = np.sort(train_idx), np.sort(val_idx)
+    train_idx, val_idx = stratified_split(trainval_y, val_fraction, seed)
 
     _write_split("train", [trainval_ids[i] for i in train_idx], trainval_y[train_idx])
     _write_split("val", [trainval_ids[i] for i in val_idx], trainval_y[val_idx])
     _write_split("test", test_ids, test_y)
     return {"train": len(train_idx), "val": len(val_idx), "test": len(test_ids)}
+
+
+def stratified_split(labels: np.ndarray, val_fraction: float, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Per class, a seeded random ``val_fraction`` of the indices goes to VAL (rounded per class), the rest to TRAIN."""
+    rng = np.random.default_rng(seed)
+    train, val = [], []
+    for c in np.unique(labels):
+        idx = np.where(labels == c)[0]
+        idx = idx[rng.permutation(len(idx))]
+        n_val = int(round(val_fraction * len(idx)))
+        val.append(idx[:n_val])
+        train.append(idx[n_val:])
+    return np.sort(np.concatenate(train)), np.sort(np.concatenate(val))
 
 
 def _write_split(name: str, ids: list[str], labels: np.ndarray) -> None:
