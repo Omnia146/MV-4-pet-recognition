@@ -1,0 +1,21 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data and heavy artefacts (features/ is tracked on purpose; keep it under control)
+data/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# large cached feature matrices are tracked via features/, but not scratch dumps
+features/_tmp/
+results/_tmp/
+
+# OS
+Thumbs.db
+.DS_Store

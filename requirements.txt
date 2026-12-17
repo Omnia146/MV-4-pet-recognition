@@ -1,0 +1,33 @@
+# CSE480 Machine Vision project (Fall 2026) - Oxford-IIIT Pet
+# Install PyTorch with CUDA first (see scripts/setup_env.ps1), then the rest.
+
+# core numerics / IO
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+pillow>=10.4
+opencv-python>=4.10          # SIFT (allowed), I/O, resize, cvtColor
+matplotlib>=3.9
+seaborn>=0.13
+tqdm>=4.66
+scikit-learn>=1.5            # ONLY for KMeans (BoVW vocabulary), StratifiedShuffleSplit, metrics. No neighbours.
+scikit-image>=0.24           # ONLY for I/O helpers / comparisons in tests. No ready-made descriptors in src/.
+
+# feature selection
+mrmr_selection>=0.2.8        # mrmr_classif
+
+# deep learning (Milestone 1 backbone + Milestone 2)
+# torch / torchvision come from the cu128 index - see scripts/setup_env.ps1
+timm>=1.0.32
+segmentation-models-pytorch>=0.5
+torchmetrics>=1.5
+pycocotools>=2.0.8
+torchinfo>=1.8               # parameter counts / model summaries for the report
+
+# notebooks, tests, report
+jupyter>=1.1
+ipykernel>=6.29
+pytest>=8.3
+pyyaml>=6.0
+reportlab>=4.2               # fallback PDF generation
+python-docx>=1.1
