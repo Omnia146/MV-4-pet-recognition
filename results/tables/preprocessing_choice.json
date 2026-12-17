@@ -1,0 +1,12 @@
+{
+  "variant": "normalise=on",
+  "config": {
+    "filter": "none",
+    "contrast": "none",
+    "normalise": true,
+    "size": 128
+  },
+  "key": "f-none_c-none_n-1_s-128",
+  "val_acc": 0.14130434782608695,
+  "baseline_val_acc": 0.13179347826086957
+}
