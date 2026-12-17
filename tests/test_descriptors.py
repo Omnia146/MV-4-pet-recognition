@@ -126,7 +126,8 @@ def test_hog_lengths_are_resolution_independent():
         g = np.random.default_rng(1).integers(0, 256, (size, size)).astype(np.uint8)
         v = gradients.hog_features(g, 8, 2, 9)
         assert v.shape == (7 * 7 * 2 * 2 * 9,)
-        assert np.all(v <= 0.2 + 1e-5)  # L2-Hys clipping then renormalising keeps values <= clip/norm
+        norms = np.linalg.norm(v.reshape(49, 36), axis=1)
+        assert np.allclose(norms[norms > 0], 1.0, atol=1e-3)  # every non-empty block is L2-normalised
         p = gradients.pooled_hog_features(g, 8, 9, 4)
         assert p.shape == (144,) and np.isclose(np.linalg.norm(p), 1.0)
     assert len(gradients.hog_names(8, 2, 9)) == 1764

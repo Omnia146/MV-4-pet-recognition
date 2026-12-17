@@ -45,7 +45,12 @@ def test_knn_majority_and_tie_break():
 
 
 def test_knn_against_sklearn_reference():
-    sk = pytest.importorskip("sklearn.neighbors")
+    try:
+        import sklearn.neighbors as sk
+
+        sk.KNeighborsClassifier(n_neighbors=1).fit(np.zeros((2, 2)), [0, 1])
+    except ImportError as exc:  # compiled extension blocked / missing on this machine
+        pytest.skip(f"sklearn.neighbors unavailable: {exc}")
     rng = np.random.default_rng(3)
     X = rng.normal(size=(200, 8)).astype(np.float32)
     y = rng.integers(0, 5, size=200)

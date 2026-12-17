@@ -103,8 +103,9 @@ def stretch_channel(channel: np.ndarray, low_pct: float = 2.0, high_pct: float =
     """Linear contrast stretch between two percentiles found from our own histogram."""
     cdf = cumulative_histogram(channel)
     n = cdf[-1]
-    lo = int(np.searchsorted(cdf, low_pct / 100.0 * n))
-    hi = int(np.searchsorted(cdf, high_pct / 100.0 * n))
+    lo = int(np.searchsorted(cdf, low_pct / 100.0 * n, side="right"))  # smallest value with more than low% below
+    hi = int(np.searchsorted(cdf, high_pct / 100.0 * n, side="left"))  # smallest value with at least high% at or below
+    hi = min(hi, 255)
     if hi <= lo:
         return channel.copy()
     x = channel.astype(np.float32)
