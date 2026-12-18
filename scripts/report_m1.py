@@ -59,7 +59,7 @@ def main() -> None:
     r.bullets(
         [
             f"Preprocessing (Table 1.1): the baseline (128x128, no filtering) gave {fmt_pct(base11['val_acc_1nn_handcrafted'])} 1-NN VAL accuracy on all handcrafted features; "
-            f"the best single change was '{best11['variant']}' with {fmt_pct(best11['val_acc_1nn_handcrafted'])}, so the final pipeline is: {pre['config']}.",
+            f"the best single change was '{best11['variant']}' with {fmt_pct(best11['val_acc_1nn_handcrafted'])}, so the final pipeline is: {best11['pipeline']}.",
             f"Feature sets (Table 1.2): the frozen DeiT-S backbone is by far the strongest representation ({fmt_pct(bb_row['test_acc_knn'])} TEST accuracy with K-NN), "
             f"the best handcrafted set reaches {fmt_pct(hc_row['test_acc_knn'])} and BoVW {fmt_pct(bovw_row['test_acc_knn'])}; concatenating everything (ALL) gives {fmt_pct(all_row['test_acc_knn'])}.",
             f"Best overall K-NN on VAL: {best12['feature_set']} features with K={int(best12['knn_K'])}, {best12['knn_metric']} distance: "
@@ -78,7 +78,7 @@ def main() -> None:
     r.p(
         "Oxford-IIIT Pet contains 7,349 colour images of 37 cat and dog breeds (about 200 per breed) at varying sizes, each with a breed label "
         "and a trimap (pet, background, border). We downloaded it with torchvision.datasets.OxfordIIITPet. The official trainval list "
-        f"(3,680 images) was split once with sklearn's StratifiedShuffleSplit (test_size 0.2, random_state {SEED}) into TRAIN and VAL; the official test "
+        f"(3,680 images) was split once into TRAIN and VAL by our own seeded stratified split (per breed, a random 20% of its images goes to VAL, seed {SEED}); the official test "
         "list is TEST. The three index files splits/train.txt, splits/val.txt and splits/test.txt hold one '<image_id> <label>' line per image "
         "and every script loads images only through them, so all experiments of both milestones use identical sets."
     )
@@ -182,7 +182,7 @@ def main() -> None:
         f"'{worst11['variant']}' the worst ({fmt_pct(worst11['val_acc_1nn_handcrafted'])}). The per-family columns show which features each step touches: smoothing filters mostly change the "
         "texture families (LBP thresholds on tiny differences, so noise removal changes its histograms), the contrast steps change colour moments and GLCM, and the normalisation step rescales "
         "intensities so that colour statistics become brightness-invariant. Resolution changes the amount of texture detail seen by LBP/GLCM while the HOG length stays fixed by design. "
-        f"We chose the final configuration on VAL accuracy alone, not on appearance: {pre['config']}."
+        f"We chose the final configuration on VAL accuracy alone, not on appearance: {best11['pipeline']}."
     )
     for step in ("mean3x3", "gaussian5x5", "median3x3", "equalise", "stretch", "normalise", "resize96", "resize64"):
         r.figure(f"fig_1_pre_{step}", f"Example images and grey histograms before and after '{step}'.", width_cm=14)
