@@ -1,0 +1,43 @@
+{
+  "chosen": {
+    "encoder": "resnet34",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "epochs": 15,
+    "patience": 4,
+    "seed": 42
+  },
+  "stats": {
+    "parameters": 24436659,
+    "encoder_parameters": 21284672,
+    "decoder_and_head_parameters": 3151987,
+    "size_MB": 93.22
+  },
+  "val": {
+    "mean_iou": 0.8065872623244309,
+    "iou_pet": 0.8884823422988576,
+    "iou_background": 0.9415892762363025,
+    "iou_border": 0.5896901684381323,
+    "pixel_accuracy": 0.9353190297665803,
+    "inference_ms_per_image": 10.28191182064367
+  },
+  "test": {
+    "mean_iou": 0.8084960001166385,
+    "iou_pet": 0.8846866840109857,
+    "iou_background": 0.9388814613368639,
+    "iou_border": 0.6019198550020658,
+    "pixel_accuracy": 0.9341055578157472,
+    "inference_ms_per_image": 5.163529517580288
+  },
+  "lrs_tried": [
+    0.0001,
+    0.0003,
+    0.001
+  ],
+  "classes": [
+    "pet",
+    "background",
+    "border"
+  ]
+}

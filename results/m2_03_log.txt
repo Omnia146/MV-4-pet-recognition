@@ -1,0 +1,55 @@
+﻿
+[unet lr=0.0001] epoch  1 train loss 0.498 | val loss 0.274 mIoU 0.7632 pixacc 0.9175
+[unet lr=0.0001] epoch  2 train loss 0.242 | val loss 0.233 mIoU 0.7676 pixacc 0.9180
+[unet lr=0.0001] epoch  3 train loss 0.196 | val loss 0.193 mIoU 0.7858 pixacc 0.9287
+[unet lr=0.0001] epoch  4 train loss 0.169 | val loss 0.188 mIoU 0.7918 pixacc 0.9286
+[unet lr=0.0001] epoch  5 train loss 0.162 | val loss 0.189 mIoU 0.7871 pixacc 0.9276
+[unet lr=0.0001] epoch  6 train loss 0.145 | val loss 0.175 mIoU 0.7989 pixacc 0.9327
+[unet lr=0.0001] epoch  7 train loss 0.134 | val loss 0.171 mIoU 0.8023 pixacc 0.9345
+[unet lr=0.0001] epoch  8 train loss 0.127 | val loss 0.170 mIoU 0.8016 pixacc 0.9350
+[unet lr=0.0001] epoch  9 train loss 0.120 | val loss 0.176 mIoU 0.8023 pixacc 0.9339
+[unet lr=0.0001] epoch 10 train loss 0.115 | val loss 0.172 mIoU 0.8048 pixacc 0.9353
+[unet lr=0.0001] epoch 11 train loss 0.111 | val loss 0.175 mIoU 0.8043 pixacc 0.9346
+[unet lr=0.0001] epoch 12 train loss 0.107 | val loss 0.173 mIoU 0.8060 pixacc 0.9355
+[unet lr=0.0001] epoch 13 train loss 0.105 | val loss 0.174 mIoU 0.8062 pixacc 0.9356
+[unet lr=0.0001] epoch 14 train loss 0.104 | val loss 0.174 mIoU 0.8059 pixacc 0.9356
+[unet lr=0.0001] epoch 15 train loss 0.103 | val loss 0.175 mIoU 0.8061 pixacc 0.9354
+[unet lr=0.0003] epoch  1 train loss 0.385 | val loss 0.248 mIoU 0.7462 pixacc 0.9092
+[unet lr=0.0003] epoch  2 train loss 0.240 | val loss 0.237 mIoU 0.7530 pixacc 0.9120
+[unet lr=0.0003] epoch  3 train loss 0.209 | val loss 0.207 mIoU 0.7688 pixacc 0.9198
+[unet lr=0.0003] epoch  4 train loss 0.188 | val loss 0.205 mIoU 0.7732 pixacc 0.9205
+[unet lr=0.0003] epoch  5 train loss 0.172 | val loss 0.206 mIoU 0.7762 pixacc 0.9207
+[unet lr=0.0003] epoch  6 train loss 0.159 | val loss 0.189 mIoU 0.7874 pixacc 0.9272
+[unet lr=0.0003] epoch  7 train loss 0.146 | val loss 0.181 mIoU 0.7985 pixacc 0.9318
+[unet lr=0.0003] epoch  8 train loss 0.137 | val loss 0.185 mIoU 0.7896 pixacc 0.9301
+[unet lr=0.0003] epoch  9 train loss 0.128 | val loss 0.172 mIoU 0.8027 pixacc 0.9346
+[unet lr=0.0003] epoch 10 train loss 0.121 | val loss 0.173 mIoU 0.8032 pixacc 0.9347
+[unet lr=0.0003] epoch 11 train loss 0.118 | val loss 0.173 mIoU 0.8065 pixacc 0.9354
+[unet lr=0.0003] epoch 12 train loss 0.113 | val loss 0.175 mIoU 0.8057 pixacc 0.9351
+[unet lr=0.0003] epoch 13 train loss 0.110 | val loss 0.175 mIoU 0.8064 pixacc 0.9353
+[unet lr=0.0003] epoch 14 train loss 0.109 | val loss 0.177 mIoU 0.8056 pixacc 0.9350
+[unet lr=0.0003] epoch 15 train loss 0.107 | val loss 0.175 mIoU 0.8066 pixacc 0.9353
+[unet lr=0.001] epoch  1 train loss 0.400 | val loss 0.312 mIoU 0.6922 pixacc 0.8805
+[unet lr=0.001] epoch  2 train loss 0.295 | val loss 0.280 mIoU 0.7192 pixacc 0.8924
+[unet lr=0.001] epoch  3 train loss 0.272 | val loss 0.248 mIoU 0.7386 pixacc 0.9055
+[unet lr=0.001] epoch  4 train loss 0.238 | val loss 0.264 mIoU 0.7308 pixacc 0.9009
+[unet lr=0.001] epoch  5 train loss 0.239 | val loss 0.259 mIoU 0.7347 pixacc 0.8996
+[unet lr=0.001] epoch  6 train loss 0.211 | val loss 0.220 mIoU 0.7612 pixacc 0.9152
+[unet lr=0.001] epoch  7 train loss 0.200 | val loss 0.209 mIoU 0.7687 pixacc 0.9183
+[unet lr=0.001] epoch  8 train loss 0.182 | val loss 0.207 mIoU 0.7667 pixacc 0.9211
+[unet lr=0.001] epoch  9 train loss 0.161 | val loss 0.196 mIoU 0.7807 pixacc 0.9246
+[unet lr=0.001] epoch 10 train loss 0.153 | val loss 0.192 mIoU 0.7847 pixacc 0.9269
+[unet lr=0.001] epoch 11 train loss 0.146 | val loss 0.192 mIoU 0.7878 pixacc 0.9268
+[unet lr=0.001] epoch 12 train loss 0.140 | val loss 0.189 mIoU 0.7895 pixacc 0.9291
+[unet lr=0.001] epoch 13 train loss 0.135 | val loss 0.186 mIoU 0.7923 pixacc 0.9293
+[unet lr=0.001] epoch 14 train loss 0.132 | val loss 0.187 mIoU 0.7923 pixacc 0.9295
+[unet lr=0.001] epoch 15 train loss 0.131 | val loss 0.186 mIoU 0.7934 pixacc 0.9298
+{'model': 'U-Net ResNet-34 (chosen)', 'lr': 0.0003, 'best_epoch': 15, 'train_seconds': 600.1059237000009, 
+'val_mean_iou': 0.8065872623244309, 'val_iou_pet': 0.8884823422988576, 'val_iou_background': 0.9415892762363025, 
+'val_iou_border': 0.5896901684381323, 'val_pixel_accuracy': 0.9353190297665803, 'val_inference_ms_per_image': 
+10.28191182064367, 'test_mean_iou': 0.8084960001166385, 'test_iou_pet': 0.8846866840109857, 'test_iou_background': 
+0.9388814613368639, 'test_iou_border': 0.6019198550020658, 'test_pixel_accuracy': 0.9341055578157472, 
+'test_inference_ms_per_image': 5.163529517580288, 'parameters': 24436659, 'encoder_parameters': 21284672, 
+'decoder_and_head_parameters': 3151987, 'size_MB': 93.22}
+
+

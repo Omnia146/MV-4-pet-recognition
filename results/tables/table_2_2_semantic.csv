@@ -1,0 +1,5 @@
+model,lr,epochs_budget,best_epoch,epochs_run,val_miou,train_seconds,val_mean_iou,val_iou_pet,val_iou_background,val_iou_border,val_pixel_accuracy,val_inference_ms_per_image,test_mean_iou,test_iou_pet,test_iou_background,test_iou_border,test_pixel_accuracy,test_inference_ms_per_image,parameters,encoder_parameters,decoder_and_head_parameters,size_MB
+U-Net ResNet-34,0.0001,15.0,13,15.0,0.8062276444727013,602.034945499996,,,,,,,,,,,,,,,,
+U-Net ResNet-34,0.0003,15.0,15,15.0,0.8065872623244309,600.1059237000009,,,,,,,,,,,,,,,,
+U-Net ResNet-34,0.001,15.0,15,15.0,0.7933988127509514,599.6145240000042,,,,,,,,,,,,,,,,
+U-Net ResNet-34 (chosen),0.0003,,15,,,600.1059237000009,0.8065872623244309,0.8884823422988576,0.9415892762363025,0.5896901684381323,0.9353190297665803,10.28191182064367,0.8084960001166385,0.8846866840109857,0.9388814613368639,0.6019198550020658,0.9341055578157472,5.163529517580288,24436659.0,21284672.0,3151987.0,93.22
