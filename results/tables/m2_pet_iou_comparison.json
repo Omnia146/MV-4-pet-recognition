@@ -1,0 +1,8 @@
+{
+  "n_images": 500,
+  "mean_iou_maskrcnn": 0.87622533915674,
+  "mean_iou_unet": 0.8718273733174106,
+  "median_iou_maskrcnn": 0.8984630038402486,
+  "median_iou_unet": 0.8993026139552442,
+  "maskrcnn_better_fraction": 0.482
+}

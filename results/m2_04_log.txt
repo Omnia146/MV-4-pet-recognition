@@ -1,0 +1,44 @@
+﻿
+C:\Users\Mark\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\1332ca04-ffb6-4863-87ee-3a84d43da7fd\be
+057583-72e3-437f-9ffd-5b03e59c9cf2\scratch-2026-12-17-e297b7\src\cse480\instance.py:172: UserWarning: Detected call of 
+`lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite 
+order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first 
+value of the learning rate schedule. See more details at 
+https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[maskrcnn lr=0.01] epoch 1 loss 0.350 | val box AP 0.7161 AP50 0.9864 mask AP 0.6725 AP50 0.9828
+[maskrcnn lr=0.01] epoch 2 loss 0.249 | val box AP 0.7237 AP50 0.9822 mask AP 0.6569 AP50 0.9820
+[maskrcnn lr=0.01] epoch 3 loss 0.204 | val box AP 0.7944 AP50 0.9859 mask AP 0.7339 AP50 0.9878
+[maskrcnn lr=0.01] epoch 4 loss 0.170 | val box AP 0.8074 AP50 0.9878 mask AP 0.7584 AP50 0.9882
+[maskrcnn lr=0.01] epoch 5 loss 0.152 | val box AP 0.8357 AP50 0.9881 mask AP 0.7736 AP50 0.9978
+[maskrcnn lr=0.01] epoch 6 loss 0.144 | val box AP 0.8387 AP50 0.9880 mask AP 0.7736 AP50 0.9889
+C:\Users\Mark\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\1332ca04-ffb6-4863-87ee-3a84d43da7fd\be
+057583-72e3-437f-9ffd-5b03e59c9cf2\scratch-2026-12-17-e297b7\src\cse480\instance.py:172: UserWarning: Detected call of 
+`lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite 
+order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first 
+value of the learning rate schedule. See more details at 
+https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[maskrcnn lr=0.005] epoch 1 loss 0.310 | val box AP 0.7523 AP50 0.9867 mask AP 0.7001 AP50 0.9886
+[maskrcnn lr=0.005] epoch 2 loss 0.215 | val box AP 0.7733 AP50 0.9874 mask AP 0.7400 AP50 0.9888
+[maskrcnn lr=0.005] epoch 3 loss 0.179 | val box AP 0.8246 AP50 0.9881 mask AP 0.7604 AP50 0.9882
+[maskrcnn lr=0.005] epoch 4 loss 0.158 | val box AP 0.8278 AP50 0.9874 mask AP 0.7619 AP50 0.9887
+[maskrcnn lr=0.005] epoch 5 loss 0.145 | val box AP 0.8435 AP50 0.9883 mask AP 0.7799 AP50 0.9885
+[maskrcnn lr=0.005] epoch 6 loss 0.139 | val box AP 0.8462 AP50 0.9883 mask AP 0.7778 AP50 0.9885
+{'model': 'Mask R-CNN R50-FPN (chosen)', 'lr': 0.005, 'best_epoch': 5, 'train_seconds': 2205.443204700001, 
+'val_box_ap50': 0.9882571697235107, 'val_box_ap': 0.8434724807739258, 'val_mask_ap50': 0.9884854555130005, 
+'val_mask_ap': 0.7798839807510376, 'val_inference_ms_per_image': 60.2981277173888, 'test_box_ap50': 
+0.9881001114845276, 'test_box_ap': 0.8382622003555298, 'test_mask_ap50': 0.9871522188186646, 'test_mask_ap': 
+0.7686583995819092, 'test_inference_ms_per_image': 55.35474085581547, 'parameters': 43922395, 'trainable_parameters': 
+43699995, 'size_MB': 167.55, 'border_merged_into_pet': False}
+       iou_maskrcnn    iou_unet
+count    500.000000  500.000000
+mean       0.876225    0.871827
+std        0.086540    0.097025
+min        0.000000    0.000000
+25%        0.856545    0.848765
+50%        0.898463    0.899303
+75%        0.926977    0.929480
+max        0.967044    0.976884
+
+

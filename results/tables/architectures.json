@@ -14,9 +14,9 @@
   },
   "swin_t": {
     "parameters": 27547807,
-    "trainable_parameters": 27318217,
+    "trainable_parameters": 27547807,
     "size_MB": 105.37,
-    "freeze_stages": 2,
+    "freeze_stages": 0,
     "input": "3x224x224",
     "output": "37"
   },

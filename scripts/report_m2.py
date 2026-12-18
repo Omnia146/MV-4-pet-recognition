@@ -59,7 +59,12 @@ def main() -> None:
             f"Instance segmentation (Table 2.3): Mask R-CNN R50-FPN fine-tuned for one 'pet' class reaches box AP50 {ins['test']['box_ap50']:.3f} / AP {ins['test']['box_ap']:.3f} and mask AP50 {ins['test']['mask_ap50']:.3f} / AP {ins['test']['mask_ap']:.3f} on TEST. "
             f"On {cmp_['n_images']} TEST images the pet-class IoU is {cmp_['mean_iou_maskrcnn']:.3f} for Mask R-CNN versus {cmp_['mean_iou_unet']:.3f} for the U-Net.",
             f"Main finding: fine-tuning a pretrained network beats the best nearest-neighbour pipeline of Milestone 1 by about {100 * (best_net['test_acc'] - knn_row['test_acc']):.0f} accuracy points, and the "
-            "biggest gains of the random search came from the learning rate and the number of frozen stages; for segmentation the dense U-Net gives smoother pet masks than Mask R-CNN's 28x28 mask head, while Mask R-CNN additionally localises the pet with a box.",
+            "random search mostly confirmed the fixed recipe (the learning rate and the number of frozen stages are the knobs that matter); for segmentation "
+            + (
+                "the dense U-Net and Mask R-CNN give practically the same pet-class IoU, so the choice between them is about the output (Mask R-CNN also localises and scores each pet) rather than mask quality."
+                if abs(cmp_["mean_iou_unet"] - cmp_["mean_iou_maskrcnn"]) < 0.01
+                else ("the dense U-Net gives better pet masks than Mask R-CNN's 28x28 mask head, while Mask R-CNN additionally localises the pet with a box." if cmp_["mean_iou_unet"] > cmp_["mean_iou_maskrcnn"] else "Mask R-CNN's box-guided masks beat the U-Net on the pet class, on top of localising and scoring each pet.")
+            ),
         ]
     )
     r.page_break()
@@ -172,9 +177,12 @@ def main() -> None:
     r.figure("fig_2_inst_vs_sem_examples", "Pet masks on TEST images: ground truth, Mask R-CNN, U-Net.", width_cm=15)
     r.p(
         f"Interpretation. With a single large object per image, detection is easy (box AP50 {ins['test']['box_ap50']:.3f}); the stricter 0.5:0.95 averages are lower because they demand tight boxes and masks. "
-        f"On the same TEST images the U-Net's pet IoU ({cmp_['mean_iou_unet']:.3f}) {'exceeds' if cmp_['mean_iou_unet'] > cmp_['mean_iou_maskrcnn'] else 'is below'} Mask R-CNN's ({cmp_['mean_iou_maskrcnn']:.3f}): "
-        "Mask R-CNN predicts each mask on a 28x28 grid inside the box and upsamples it, which blurs fur outlines, whereas the U-Net predicts at full 256x256 resolution with skip connections. "
-        "Mask R-CNN's advantage is that it also returns a box and a score, and would separate several pets in one image, which the semantic model cannot do."
+        f"On the same {cmp_['n_images']} TEST images the mean pet IoU is {cmp_['mean_iou_maskrcnn']:.3f} for Mask R-CNN and {cmp_['mean_iou_unet']:.3f} for the U-Net "
+        f"(medians {cmp_['median_iou_maskrcnn']:.3f} and {cmp_['median_iou_unet']:.3f}; Mask R-CNN is better on {100 * cmp_['maskrcnn_better_fraction']:.0f}% of the images), i.e. the two models are "
+        f"{'practically tied' if abs(cmp_['mean_iou_unet'] - cmp_['mean_iou_maskrcnn']) < 0.01 else ('clearly different' )}. "
+        "They fail differently: Mask R-CNN predicts each mask on a 28x28 grid inside the box and upsamples it, which blurs fur outlines and thin tails, but the box keeps it from leaking into the background; "
+        "the U-Net predicts at full 256x256 resolution with skip connections, so its outlines are sharper, but without an object prior it occasionally labels furniture or a second animal as pet. "
+        "Mask R-CNN's structural advantage is that it also returns a box and a score and would separate several pets in one image, which the semantic model cannot do."
     )
 
     r.h2("Accuracy versus cost, both milestones")

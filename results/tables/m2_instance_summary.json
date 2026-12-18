@@ -1,0 +1,35 @@
+{
+  "chosen": {
+    "lr": 0.005,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "batch_size": 2,
+    "epochs": 6,
+    "patience": 2,
+    "seed": 42
+  },
+  "stats": {
+    "parameters": 43922395,
+    "trainable_parameters": 43699995,
+    "size_MB": 167.55
+  },
+  "val": {
+    "box_ap50": 0.9882571697235107,
+    "box_ap": 0.8434724807739258,
+    "mask_ap50": 0.9884854555130005,
+    "mask_ap": 0.7798839807510376,
+    "inference_ms_per_image": 60.2981277173888
+  },
+  "test": {
+    "box_ap50": 0.9881001114845276,
+    "box_ap": 0.8382622003555298,
+    "mask_ap50": 0.9871522188186646,
+    "mask_ap": 0.7686583995819092,
+    "inference_ms_per_image": 55.35474085581547
+  },
+  "lrs_tried": [
+    0.01,
+    0.005
+  ],
+  "merge_border": false
+}

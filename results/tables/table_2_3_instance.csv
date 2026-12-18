@@ -1,0 +1,4 @@
+model,lr,epochs_budget,best_epoch,epochs_run,val_mask_ap,train_seconds,val_box_ap50,val_box_ap,val_mask_ap50,val_inference_ms_per_image,test_box_ap50,test_box_ap,test_mask_ap50,test_mask_ap,test_inference_ms_per_image,parameters,trainable_parameters,size_MB,border_merged_into_pet
+Mask R-CNN R50-FPN,0.01,6.0,6,6.0,0.7736324667930603,2555.0417902999907,,,,,,,,,,,,,
+Mask R-CNN R50-FPN,0.005,6.0,5,6.0,0.7798839807510376,2205.443204700001,,,,,,,,,,,,,
+Mask R-CNN R50-FPN (chosen),0.005,,5,,0.7798839807510376,2205.443204700001,0.9882571697235107,0.8434724807739258,0.9884854555130005,60.2981277173888,0.9881001114845276,0.8382622003555298,0.9871522188186646,0.7686583995819092,55.35474085581547,43922395.0,43699995.0,167.55,False
