@@ -1,0 +1,359 @@
+﻿
+[convnext_tiny] epoch  1  train loss 1.998 acc 0.727 | val loss 0.710 acc 0.8546
+[convnext_tiny] epoch  2  train loss 1.573 acc 0.857 | val loss 0.732 acc 0.8492
+[convnext_tiny] epoch  3  train loss 1.443 acc 0.908 | val loss 0.476 acc 0.9117
+[convnext_tiny] epoch  4  train loss 1.330 acc 0.958 | val loss 0.469 acc 0.9103
+[convnext_tiny] epoch  5  train loss 1.283 acc 0.973 | val loss 0.405 acc 0.9321
+[convnext_tiny] epoch  6  train loss 1.231 acc 0.995 | val loss 0.366 acc 0.9484
+[convnext_tiny] epoch  7  train loss 1.215 acc 0.999 | val loss 0.352 acc 0.9538
+[convnext_tiny] epoch  8  train loss 1.209 acc 0.999 | val loss 0.354 acc 0.9538
+[convnext_tiny] epoch  9  train loss 1.206 acc 1.000 | val loss 0.352 acc 0.9538
+[convnext_tiny] epoch 10  train loss 1.207 acc 0.999 | val loss 0.353 acc 0.9565
+trial  0 val 0.9565  {'lr': 0.00045264994386379285, 'weight_decay': 0.010229925108267838, 'batch_size': 16, 'dropout': 
+0.34868401452968195, 'label_smoothing': 0.2, 'aug_strength': 0.1412660218314743, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 2.017 acc 0.743 | val loss 0.504 acc 0.9062
+[convnext_tiny] epoch  2  train loss 1.479 acc 0.897 | val loss 0.465 acc 0.9144
+[convnext_tiny] epoch  3  train loss 1.371 acc 0.939 | val loss 0.457 acc 0.9348
+[convnext_tiny] epoch  4  train loss 1.301 acc 0.967 | val loss 0.503 acc 0.9035
+[convnext_tiny] epoch  5  train loss 1.259 acc 0.981 | val loss 0.382 acc 0.9389
+[convnext_tiny] epoch  6  train loss 1.222 acc 0.995 | val loss 0.378 acc 0.9443
+[convnext_tiny] epoch  7  train loss 1.209 acc 0.998 | val loss 0.368 acc 0.9484
+[convnext_tiny] epoch  8  train loss 1.202 acc 0.999 | val loss 0.357 acc 0.9511
+[convnext_tiny] epoch  9  train loss 1.201 acc 0.999 | val loss 0.362 acc 0.9524
+[convnext_tiny] epoch 10  train loss 1.203 acc 0.999 | val loss 0.361 acc 0.9524
+trial  1 val 0.9524  {'lr': 0.0004327576253748583, 'weight_decay': 0.06438097433440479, 'batch_size': 32, 'dropout': 
+0.06405681633777294, 'label_smoothing': 0.2, 'aug_strength': 0.5561970363488719, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 2.020 acc 0.695 | val loss 1.097 acc 0.7092
+[convnext_tiny] epoch  2  train loss 1.925 acc 0.697 | val loss 1.038 acc 0.7079
+[convnext_tiny] epoch  3  train loss 1.787 acc 0.757 | val loss 0.899 acc 0.7609
+[convnext_tiny] epoch  4  train loss 1.609 acc 0.829 | val loss 0.789 acc 0.8139
+[convnext_tiny] epoch  5  train loss 1.440 acc 0.908 | val loss 0.782 acc 0.8261
+[convnext_tiny] epoch  6  train loss 1.320 acc 0.957 | val loss 0.610 acc 0.8777
+[convnext_tiny] epoch  7  train loss 1.258 acc 0.982 | val loss 0.538 acc 0.8954
+[convnext_tiny] epoch  8  train loss 1.220 acc 0.995 | val loss 0.499 acc 0.9090
+[convnext_tiny] epoch  9  train loss 1.210 acc 0.998 | val loss 0.466 acc 0.9239
+[convnext_tiny] epoch 10  train loss 1.207 acc 0.999 | val loss 0.464 acc 0.9253
+trial  2 val 0.9253  {'lr': 0.0007735207318226622, 'weight_decay': 0.030307698235923723, 'batch_size': 16, 'dropout': 
+0.22170709941366556, 'label_smoothing': 0.2, 'aug_strength': 0.34085808267716533, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 3.032 acc 0.350 | val loss 1.580 acc 0.8370
+[convnext_tiny] epoch  2  train loss 0.718 acc 0.903 | val loss 0.276 acc 0.9484
+[convnext_tiny] epoch  3  train loss 0.225 acc 0.958 | val loss 0.174 acc 0.9565
+[convnext_tiny] epoch  4  train loss 0.129 acc 0.977 | val loss 0.134 acc 0.9660
+[convnext_tiny] epoch  5  train loss 0.084 acc 0.988 | val loss 0.114 acc 0.9688
+[convnext_tiny] epoch  6  train loss 0.058 acc 0.993 | val loss 0.107 acc 0.9688
+[convnext_tiny] epoch  7  train loss 0.047 acc 0.997 | val loss 0.105 acc 0.9701
+[convnext_tiny] epoch  8  train loss 0.042 acc 0.998 | val loss 0.102 acc 0.9688
+[convnext_tiny] epoch  9  train loss 0.039 acc 0.998 | val loss 0.101 acc 0.9715
+[convnext_tiny] epoch 10  train loss 0.037 acc 0.999 | val loss 0.101 acc 0.9701
+trial  3 val 0.9715  {'lr': 3.752383327282696e-05, 'weight_decay': 0.08024244479045622, 'batch_size': 32, 'dropout': 
+0.3158321995610324, 'label_smoothing': 0.0, 'aug_strength': 0.5317889521948025, 'freeze_stages': 3}
+[convnext_tiny] epoch  1  train loss 1.988 acc 0.728 | val loss 0.850 acc 0.8111
+[convnext_tiny] epoch  2  train loss 1.754 acc 0.777 | val loss 0.773 acc 0.8261
+[convnext_tiny] epoch  3  train loss 1.633 acc 0.821 | val loss 0.868 acc 0.7785
+[convnext_tiny] epoch  4  train loss 1.499 acc 0.880 | val loss 0.661 acc 0.8533
+[convnext_tiny] epoch  5  train loss 1.377 acc 0.929 | val loss 0.601 acc 0.8641
+[convnext_tiny] epoch  6  train loss 1.287 acc 0.968 | val loss 0.523 acc 0.9022
+[convnext_tiny] epoch  7  train loss 1.231 acc 0.990 | val loss 0.486 acc 0.9090
+[convnext_tiny] epoch  8  train loss 1.214 acc 0.996 | val loss 0.461 acc 0.9185
+[convnext_tiny] epoch  9  train loss 1.207 acc 0.998 | val loss 0.453 acc 0.9185
+[convnext_tiny] epoch 10  train loss 1.207 acc 0.998 | val loss 0.452 acc 0.9185
+trial  4 val 0.9185  {'lr': 0.0009023533690290029, 'weight_decay': 0.11352682442364873, 'batch_size': 32, 'dropout': 
+0.09731935392598379, 'label_smoothing': 0.2, 'aug_strength': 0.7000815055905513, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 2.537 acc 0.486 | val loss 0.528 acc 0.8899
+[convnext_tiny] epoch  2  train loss 0.627 acc 0.933 | val loss 0.196 acc 0.9524
+[convnext_tiny] epoch  3  train loss 0.486 acc 0.976 | val loss 0.153 acc 0.9606
+[convnext_tiny] epoch  4  train loss 0.437 acc 0.993 | val loss 0.155 acc 0.9633
+[convnext_tiny] epoch  5  train loss 0.415 acc 0.997 | val loss 0.145 acc 0.9674
+[convnext_tiny] epoch  6  train loss 0.405 acc 0.999 | val loss 0.146 acc 0.9647
+[convnext_tiny] epoch  7  train loss 0.402 acc 0.999 | val loss 0.145 acc 0.9660
+[convnext_tiny] epoch  8  train loss 0.397 acc 1.000 | val loss 0.142 acc 0.9660
+[convnext_tiny] early stop at epoch 8 (best 0.9674 @ 5)
+trial  5 val 0.9674  {'lr': 5.1533002029684746e-05, 'weight_decay': 0.03730062681375765, 'batch_size': 16, 'dropout': 
+0.37238107795390857, 'label_smoothing': 0.05, 'aug_strength': 0.4887380372072279, 'freeze_stages': 3}
+[convnext_tiny] epoch  1  train loss 2.016 acc 0.602 | val loss 0.279 acc 0.9334
+[convnext_tiny] epoch  2  train loss 0.203 acc 0.941 | val loss 0.167 acc 0.9402
+[convnext_tiny] epoch  3  train loss 0.071 acc 0.982 | val loss 0.103 acc 0.9633
+[convnext_tiny] epoch  4  train loss 0.029 acc 0.995 | val loss 0.111 acc 0.9620
+[convnext_tiny] epoch  5  train loss 0.013 acc 0.998 | val loss 0.107 acc 0.9674
+[convnext_tiny] epoch  6  train loss 0.008 acc 1.000 | val loss 0.103 acc 0.9701
+[convnext_tiny] epoch  7  train loss 0.006 acc 1.000 | val loss 0.100 acc 0.9715
+[convnext_tiny] epoch  8  train loss 0.005 acc 1.000 | val loss 0.095 acc 0.9701
+[convnext_tiny] epoch  9  train loss 0.005 acc 1.000 | val loss 0.099 acc 0.9701
+[convnext_tiny] epoch 10  train loss 0.005 acc 1.000 | val loss 0.099 acc 0.9701
+[convnext_tiny] early stop at epoch 10 (best 0.9715 @ 7)
+trial  6 val 0.9715  {'lr': 0.00010997309989726407, 'weight_decay': 0.012035440948948697, 'batch_size': 32, 'dropout': 
+0.06496075266773582, 'label_smoothing': 0.0, 'aug_strength': 0.7135573893389007, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.721 acc 0.701 | val loss 0.596 acc 0.8614
+[convnext_tiny] epoch  2  train loss 1.018 acc 0.884 | val loss 0.357 acc 0.9171
+[convnext_tiny] epoch  3  train loss 0.889 acc 0.932 | val loss 0.393 acc 0.9171
+[convnext_tiny] epoch  4  train loss 0.789 acc 0.970 | val loss 0.340 acc 0.9239
+[convnext_tiny] epoch  5  train loss 0.744 acc 0.983 | val loss 0.310 acc 0.9348
+[convnext_tiny] epoch  6  train loss 0.711 acc 0.995 | val loss 0.226 acc 0.9579
+[convnext_tiny] epoch  7  train loss 0.693 acc 0.998 | val loss 0.237 acc 0.9606
+[convnext_tiny] epoch  8  train loss 0.691 acc 0.999 | val loss 0.236 acc 0.9579
+[convnext_tiny] epoch  9  train loss 0.686 acc 1.000 | val loss 0.227 acc 0.9592
+[convnext_tiny] epoch 10  train loss 0.685 acc 1.000 | val loss 0.227 acc 0.9592
+[convnext_tiny] early stop at epoch 10 (best 0.9606 @ 7)
+trial  7 val 0.9606  {'lr': 0.0003141714746465049, 'weight_decay': 0.0101367719928561, 'batch_size': 16, 'dropout': 
+0.4163390980289187, 'label_smoothing': 0.1, 'aug_strength': 0.4685499620730616, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 1.431 acc 0.734 | val loss 0.431 acc 0.8832
+[convnext_tiny] epoch  2  train loss 0.778 acc 0.870 | val loss 0.370 acc 0.8913
+[convnext_tiny] epoch  3  train loss 0.685 acc 0.904 | val loss 0.368 acc 0.8967
+[convnext_tiny] epoch  4  train loss 0.578 acc 0.933 | val loss 0.325 acc 0.9185
+[convnext_tiny] epoch  5  train loss 0.490 acc 0.965 | val loss 0.222 acc 0.9443
+[convnext_tiny] epoch  6  train loss 0.439 acc 0.983 | val loss 0.271 acc 0.9321
+[convnext_tiny] epoch  7  train loss 0.406 acc 0.995 | val loss 0.228 acc 0.9402
+[convnext_tiny] epoch  8  train loss 0.393 acc 0.997 | val loss 0.196 acc 0.9579
+[convnext_tiny] epoch  9  train loss 0.385 acc 1.000 | val loss 0.195 acc 0.9538
+[convnext_tiny] epoch 10  train loss 0.386 acc 0.999 | val loss 0.196 acc 0.9511
+trial  8 val 0.9579  {'lr': 0.0005553311268916367, 'weight_decay': 0.07108646630080886, 'batch_size': 32, 'dropout': 
+0.14416405196512205, 'label_smoothing': 0.05, 'aug_strength': 1.0237432559624633, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 2.698 acc 0.511 | val loss 0.548 acc 0.9022
+[convnext_tiny] epoch  2  train loss 1.435 acc 0.927 | val loss 0.361 acc 0.9538
+[convnext_tiny] epoch  3  train loss 1.330 acc 0.970 | val loss 0.305 acc 0.9688
+[convnext_tiny] epoch  4  train loss 1.280 acc 0.990 | val loss 0.311 acc 0.9701
+[convnext_tiny] epoch  5  train loss 1.261 acc 0.992 | val loss 0.291 acc 0.9715
+[convnext_tiny] epoch  6  train loss 1.245 acc 0.996 | val loss 0.303 acc 0.9633
+[convnext_tiny] epoch  7  train loss 1.238 acc 0.998 | val loss 0.299 acc 0.9715
+[convnext_tiny] epoch  8  train loss 1.235 acc 0.998 | val loss 0.296 acc 0.9674
+[convnext_tiny] early stop at epoch 8 (best 0.9715 @ 5)
+trial  9 val 0.9715  {'lr': 6.047240031389556e-05, 'weight_decay': 0.0010397784292727492, 'batch_size': 16, 'dropout': 
+0.3934621887510692, 'label_smoothing': 0.2, 'aug_strength': 1.0577480679395026, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 1.650 acc 0.740 | val loss 0.451 acc 0.8832
+[convnext_tiny] epoch  2  train loss 1.000 acc 0.890 | val loss 0.383 acc 0.8995
+[convnext_tiny] epoch  3  train loss 0.877 acc 0.936 | val loss 0.446 acc 0.8995
+[convnext_tiny] epoch  4  train loss 0.797 acc 0.966 | val loss 0.472 acc 0.8859
+[convnext_tiny] epoch  5  train loss 0.738 acc 0.983 | val loss 0.320 acc 0.9334
+[convnext_tiny] epoch  6  train loss 0.697 acc 0.998 | val loss 0.292 acc 0.9470
+[convnext_tiny] epoch  7  train loss 0.684 acc 0.999 | val loss 0.268 acc 0.9497
+[convnext_tiny] epoch  8  train loss 0.681 acc 0.999 | val loss 0.255 acc 0.9565
+[convnext_tiny] epoch  9  train loss 0.679 acc 0.999 | val loss 0.261 acc 0.9538
+[convnext_tiny] epoch 10  train loss 0.678 acc 1.000 | val loss 0.261 acc 0.9538
+trial 10 val 0.9565  {'lr': 0.0004635289910023333, 'weight_decay': 0.011375721863121132, 'batch_size': 32, 'dropout': 
+0.06989849906382872, 'label_smoothing': 0.1, 'aug_strength': 0.17179511030396016, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 2.161 acc 0.596 | val loss 0.304 acc 0.9348
+[convnext_tiny] epoch  2  train loss 0.884 acc 0.939 | val loss 0.261 acc 0.9416
+[convnext_tiny] epoch  3  train loss 0.786 acc 0.978 | val loss 0.215 acc 0.9552
+[convnext_tiny] epoch  4  train loss 0.750 acc 0.986 | val loss 0.213 acc 0.9606
+[convnext_tiny] epoch  5  train loss 0.718 acc 0.997 | val loss 0.197 acc 0.9701
+[convnext_tiny] epoch  6  train loss 0.704 acc 0.998 | val loss 0.209 acc 0.9579
+[convnext_tiny] epoch  7  train loss 0.699 acc 1.000 | val loss 0.193 acc 0.9728
+[convnext_tiny] epoch  8  train loss 0.695 acc 0.999 | val loss 0.193 acc 0.9715
+[convnext_tiny] epoch  9  train loss 0.694 acc 0.999 | val loss 0.195 acc 0.9715
+[convnext_tiny] epoch 10  train loss 0.695 acc 0.999 | val loss 0.194 acc 0.9715
+[convnext_tiny] early stop at epoch 10 (best 0.9728 @ 7)
+trial 11 val 0.9728  {'lr': 0.000156510563125312, 'weight_decay': 0.019981368795743228, 'batch_size': 32, 'dropout': 
+0.3824994287080128, 'label_smoothing': 0.1, 'aug_strength': 0.8303691009869938, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 1.593 acc 0.667 | val loss 0.228 acc 0.9226
+[convnext_tiny] epoch  2  train loss 0.197 acc 0.935 | val loss 0.185 acc 0.9402
+[convnext_tiny] epoch  3  train loss 0.095 acc 0.971 | val loss 0.184 acc 0.9416
+[convnext_tiny] epoch  4  train loss 0.066 acc 0.977 | val loss 0.255 acc 0.9307
+[convnext_tiny] epoch  5  train loss 0.035 acc 0.992 | val loss 0.151 acc 0.9592
+[convnext_tiny] epoch  6  train loss 0.015 acc 0.997 | val loss 0.184 acc 0.9497
+[convnext_tiny] epoch  7  train loss 0.005 acc 0.999 | val loss 0.156 acc 0.9592
+[convnext_tiny] epoch  8  train loss 0.002 acc 1.000 | val loss 0.154 acc 0.9592
+[convnext_tiny] early stop at epoch 8 (best 0.9592 @ 5)
+trial 12 val 0.9592  {'lr': 0.0002131699356155853, 'weight_decay': 0.0050049332856061165, 'batch_size': 32, 'dropout': 
+0.21835869461618118, 'label_smoothing': 0.0, 'aug_strength': 0.3218770092292938, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.957 acc 0.733 | val loss 0.771 acc 0.7976
+[convnext_tiny] epoch  2  train loss 1.704 acc 0.801 | val loss 0.760 acc 0.8084
+[convnext_tiny] epoch  3  train loss 1.594 acc 0.848 | val loss 0.761 acc 0.8071
+[convnext_tiny] epoch  4  train loss 1.438 acc 0.911 | val loss 0.645 acc 0.8519
+[convnext_tiny] epoch  5  train loss 1.340 acc 0.948 | val loss 0.480 acc 0.9022
+[convnext_tiny] epoch  6  train loss 1.266 acc 0.974 | val loss 0.543 acc 0.8859
+[convnext_tiny] epoch  7  train loss 1.224 acc 0.994 | val loss 0.393 acc 0.9361
+[convnext_tiny] epoch  8  train loss 1.206 acc 0.999 | val loss 0.406 acc 0.9293
+[convnext_tiny] epoch  9  train loss 1.201 acc 1.000 | val loss 0.391 acc 0.9348
+[convnext_tiny] epoch 10  train loss 1.200 acc 1.000 | val loss 0.389 acc 0.9375
+trial 13 val 0.9375  {'lr': 0.0005980681243786207, 'weight_decay': 0.003453836494816175, 'batch_size': 16, 'dropout': 
+0.02915137084453301, 'label_smoothing': 0.2, 'aug_strength': 0.4403906366500254, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 2.145 acc 0.694 | val loss 0.510 acc 0.8954
+[convnext_tiny] epoch  2  train loss 1.445 acc 0.914 | val loss 0.443 acc 0.9185
+[convnext_tiny] epoch  3  train loss 1.338 acc 0.959 | val loss 0.401 acc 0.9253
+[convnext_tiny] epoch  4  train loss 1.283 acc 0.979 | val loss 0.382 acc 0.9443
+[convnext_tiny] epoch  5  train loss 1.258 acc 0.987 | val loss 0.376 acc 0.9416
+[convnext_tiny] epoch  6  train loss 1.228 acc 0.996 | val loss 0.325 acc 0.9633
+[convnext_tiny] epoch  7  train loss 1.216 acc 0.999 | val loss 0.345 acc 0.9592
+[convnext_tiny] epoch  8  train loss 1.214 acc 0.999 | val loss 0.332 acc 0.9647
+[convnext_tiny] epoch  9  train loss 1.211 acc 1.000 | val loss 0.325 acc 0.9660
+[convnext_tiny] epoch 10  train loss 1.211 acc 1.000 | val loss 0.326 acc 0.9674
+trial 14 val 0.9674  {'lr': 0.00030559049795942826, 'weight_decay': 0.01913144136633283, 'batch_size': 32, 'dropout': 
+0.33215677016369377, 'label_smoothing': 0.2, 'aug_strength': 0.6095802921601058, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 2.863 acc 0.492 | val loss 0.771 acc 0.8981
+[convnext_tiny] epoch  2  train loss 1.431 acc 0.939 | val loss 0.381 acc 0.9579
+[convnext_tiny] epoch  3  train loss 1.316 acc 0.979 | val loss 0.343 acc 0.9688
+[convnext_tiny] epoch  4  train loss 1.275 acc 0.985 | val loss 0.325 acc 0.9688
+[convnext_tiny] epoch  5  train loss 1.246 acc 0.997 | val loss 0.319 acc 0.9688
+[convnext_tiny] epoch  6  train loss 1.234 acc 0.999 | val loss 0.321 acc 0.9688
+[convnext_tiny] early stop at epoch 6 (best 0.9688 @ 3)
+trial 15 val 0.9688  {'lr': 5.387667253111427e-05, 'weight_decay': 0.0011278754964714145, 'batch_size': 32, 'dropout': 
+0.045023930387820876, 'label_smoothing': 0.2, 'aug_strength': 0.6928158453770811, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 2.792 acc 0.421 | val loss 1.033 acc 0.8927
+[convnext_tiny] epoch  2  train loss 0.465 acc 0.917 | val loss 0.198 acc 0.9552
+[convnext_tiny] epoch  3  train loss 0.158 acc 0.965 | val loss 0.128 acc 0.9633
+[convnext_tiny] epoch  4  train loss 0.080 acc 0.985 | val loss 0.112 acc 0.9647
+[convnext_tiny] epoch  5  train loss 0.044 acc 0.994 | val loss 0.101 acc 0.9647
+[convnext_tiny] epoch  6  train loss 0.027 acc 0.999 | val loss 0.100 acc 0.9633
+[convnext_tiny] epoch  7  train loss 0.023 acc 0.999 | val loss 0.098 acc 0.9701
+[convnext_tiny] epoch  8  train loss 0.018 acc 0.999 | val loss 0.093 acc 0.9742
+[convnext_tiny] epoch  9  train loss 0.017 acc 0.999 | val loss 0.093 acc 0.9715
+[convnext_tiny] epoch 10  train loss 0.017 acc 1.000 | val loss 0.093 acc 0.9701
+trial 16 val 0.9742  {'lr': 5.281029813063607e-05, 'weight_decay': 0.014220637197875053, 'batch_size': 32, 'dropout': 
+0.348160187538868, 'label_smoothing': 0.0, 'aug_strength': 0.669234413361046, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 2.417 acc 0.617 | val loss 0.437 acc 0.9239
+[convnext_tiny] epoch  2  train loss 1.376 acc 0.945 | val loss 0.352 acc 0.9443
+[convnext_tiny] epoch  3  train loss 1.276 acc 0.986 | val loss 0.313 acc 0.9620
+[convnext_tiny] epoch  4  train loss 1.240 acc 0.994 | val loss 0.345 acc 0.9524
+[convnext_tiny] epoch  5  train loss 1.226 acc 0.997 | val loss 0.320 acc 0.9674
+[convnext_tiny] epoch  6  train loss 1.215 acc 0.999 | val loss 0.316 acc 0.9647
+[convnext_tiny] epoch  7  train loss 1.211 acc 1.000 | val loss 0.312 acc 0.9674
+[convnext_tiny] epoch  8  train loss 1.207 acc 1.000 | val loss 0.315 acc 0.9660
+[convnext_tiny] early stop at epoch 8 (best 0.9674 @ 5)
+trial 17 val 0.9674  {'lr': 8.635502350628373e-05, 'weight_decay': 0.02820324970173047, 'batch_size': 16, 'dropout': 
+0.1809063052766952, 'label_smoothing': 0.2, 'aug_strength': 0.17700885318077297, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 1.732 acc 0.668 | val loss 1.097 acc 0.6793
+[convnext_tiny] epoch  2  train loss 1.713 acc 0.630 | val loss 0.960 acc 0.7283
+[convnext_tiny] epoch  3  train loss 1.562 acc 0.695 | val loss 1.076 acc 0.7011
+[convnext_tiny] epoch  4  train loss 1.382 acc 0.745 | val loss 0.757 acc 0.7812
+[convnext_tiny] epoch  5  train loss 1.208 acc 0.812 | val loss 0.770 acc 0.7989
+[convnext_tiny] epoch  6  train loss 1.045 acc 0.865 | val loss 0.637 acc 0.8424
+[convnext_tiny] epoch  7  train loss 0.887 acc 0.925 | val loss 0.419 acc 0.9035
+[convnext_tiny] epoch  8  train loss 0.785 acc 0.964 | val loss 0.415 acc 0.8995
+[convnext_tiny] epoch  9  train loss 0.732 acc 0.983 | val loss 0.393 acc 0.9117
+[convnext_tiny] epoch 10  train loss 0.724 acc 0.986 | val loss 0.383 acc 0.9158
+trial 18 val 0.9158  {'lr': 0.000874932931496774, 'weight_decay': 0.12321722473485955, 'batch_size': 16, 'dropout': 
+0.1329349807297598, 'label_smoothing': 0.1, 'aug_strength': 1.4537645660215859, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.359 acc 0.700 | val loss 0.300 acc 0.8899
+[convnext_tiny] epoch  2  train loss 0.372 acc 0.874 | val loss 0.418 acc 0.8682
+[convnext_tiny] epoch  3  train loss 0.327 acc 0.901 | val loss 0.311 acc 0.8995
+[convnext_tiny] epoch  4  train loss 0.220 acc 0.929 | val loss 0.371 acc 0.8927
+[convnext_tiny] epoch  5  train loss 0.155 acc 0.952 | val loss 0.275 acc 0.9361
+[convnext_tiny] epoch  6  train loss 0.097 acc 0.970 | val loss 0.238 acc 0.9389
+[convnext_tiny] epoch  7  train loss 0.057 acc 0.981 | val loss 0.236 acc 0.9321
+[convnext_tiny] epoch  8  train loss 0.017 acc 0.996 | val loss 0.188 acc 0.9511
+[convnext_tiny] epoch  9  train loss 0.016 acc 0.995 | val loss 0.180 acc 0.9511
+[convnext_tiny] epoch 10  train loss 0.011 acc 0.996 | val loss 0.179 acc 0.9497
+trial 19 val 0.9511  {'lr': 0.00037055961499735406, 'weight_decay': 0.010814197462271429, 'batch_size': 32, 'dropout': 
+0.1361207809225795, 'label_smoothing': 0.0, 'aug_strength': 1.3539035948157625, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 2.013 acc 0.609 | val loss 0.273 acc 0.9198
+[convnext_tiny] epoch  2  train loss 0.561 acc 0.943 | val loss 0.242 acc 0.9307
+[convnext_tiny] epoch  3  train loss 0.458 acc 0.983 | val loss 0.187 acc 0.9579
+[convnext_tiny] epoch  4  train loss 0.426 acc 0.991 | val loss 0.175 acc 0.9592
+[convnext_tiny] epoch  5  train loss 0.402 acc 0.998 | val loss 0.156 acc 0.9674
+[convnext_tiny] epoch  6  train loss 0.389 acc 1.000 | val loss 0.151 acc 0.9728
+[convnext_tiny] epoch  7  train loss 0.388 acc 1.000 | val loss 0.151 acc 0.9715
+[convnext_tiny] epoch  8  train loss 0.386 acc 1.000 | val loss 0.150 acc 0.9701
+[convnext_tiny] epoch  9  train loss 0.385 acc 1.000 | val loss 0.150 acc 0.9715
+[convnext_tiny] early stop at epoch 9 (best 0.9728 @ 6)
+trial 20 val 0.9728  {'lr': 0.00014832463186443659, 'weight_decay': 0.0029217575329138715, 'batch_size': 32, 
+'dropout': 0.289609784470948, 'label_smoothing': 0.05, 'aug_strength': 0.26515917440884756, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.505 acc 0.716 | val loss 0.341 acc 0.9049
+[convnext_tiny] epoch  2  train loss 0.700 acc 0.895 | val loss 0.369 acc 0.8967
+[convnext_tiny] epoch  3  train loss 0.581 acc 0.936 | val loss 0.263 acc 0.9457
+[convnext_tiny] epoch  4  train loss 0.505 acc 0.962 | val loss 0.316 acc 0.9185
+[convnext_tiny] epoch  5  train loss 0.452 acc 0.983 | val loss 0.233 acc 0.9429
+[convnext_tiny] epoch  6  train loss 0.411 acc 0.994 | val loss 0.210 acc 0.9470
+[convnext_tiny] epoch  7  train loss 0.396 acc 0.996 | val loss 0.218 acc 0.9457
+[convnext_tiny] epoch  8  train loss 0.386 acc 1.000 | val loss 0.194 acc 0.9552
+[convnext_tiny] epoch  9  train loss 0.384 acc 1.000 | val loss 0.196 acc 0.9552
+[convnext_tiny] epoch 10  train loss 0.384 acc 0.999 | val loss 0.196 acc 0.9552
+trial 21 val 0.9552  {'lr': 0.00042879975109053064, 'weight_decay': 0.04523825480361886, 'batch_size': 32, 'dropout': 
+0.21604651988755186, 'label_smoothing': 0.05, 'aug_strength': 0.8761469533691033, 'freeze_stages': 2}
+[convnext_tiny] epoch  1  train loss 1.589 acc 0.714 | val loss 0.341 acc 0.8927
+[convnext_tiny] epoch  2  train loss 0.635 acc 0.919 | val loss 0.350 acc 0.9049
+[convnext_tiny] epoch  3  train loss 0.529 acc 0.952 | val loss 0.276 acc 0.9144
+[convnext_tiny] epoch  4  train loss 0.475 acc 0.970 | val loss 0.300 acc 0.9253
+[convnext_tiny] epoch  5  train loss 0.433 acc 0.986 | val loss 0.223 acc 0.9470
+[convnext_tiny] epoch  6  train loss 0.401 acc 0.994 | val loss 0.237 acc 0.9416
+[convnext_tiny] epoch  7  train loss 0.389 acc 0.999 | val loss 0.198 acc 0.9620
+[convnext_tiny] epoch  8  train loss 0.381 acc 1.000 | val loss 0.192 acc 0.9552
+[convnext_tiny] epoch  9  train loss 0.380 acc 0.999 | val loss 0.191 acc 0.9565
+[convnext_tiny] epoch 10  train loss 0.380 acc 1.000 | val loss 0.190 acc 0.9565
+[convnext_tiny] early stop at epoch 10 (best 0.9620 @ 7)
+trial 22 val 0.9620  {'lr': 0.00029292661426624165, 'weight_decay': 0.001564259913161537, 'batch_size': 32, 'dropout': 
+0.02080708693094624, 'label_smoothing': 0.05, 'aug_strength': 0.7409862288667783, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 2.784 acc 0.491 | val loss 0.671 acc 0.8981
+[convnext_tiny] epoch  2  train loss 1.462 acc 0.916 | val loss 0.379 acc 0.9484
+[convnext_tiny] epoch  3  train loss 1.355 acc 0.961 | val loss 0.318 acc 0.9633
+[convnext_tiny] epoch  4  train loss 1.305 acc 0.977 | val loss 0.322 acc 0.9620
+[convnext_tiny] epoch  5  train loss 1.282 acc 0.982 | val loss 0.299 acc 0.9715
+[convnext_tiny] epoch  6  train loss 1.256 acc 0.995 | val loss 0.298 acc 0.9715
+[convnext_tiny] epoch  7  train loss 1.255 acc 0.991 | val loss 0.307 acc 0.9701
+[convnext_tiny] epoch  8  train loss 1.241 acc 0.997 | val loss 0.308 acc 0.9701
+[convnext_tiny] early stop at epoch 8 (best 0.9715 @ 5)
+trial 23 val 0.9715  {'lr': 4.979824873677987e-05, 'weight_decay': 0.0017295508311703594, 'batch_size': 16, 'dropout': 
+0.293822286088856, 'label_smoothing': 0.2, 'aug_strength': 1.387680177565196, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 1.898 acc 0.676 | val loss 0.341 acc 0.9226
+[convnext_tiny] epoch  2  train loss 0.938 acc 0.909 | val loss 0.320 acc 0.9198
+[convnext_tiny] epoch  3  train loss 0.851 acc 0.949 | val loss 0.272 acc 0.9389
+[convnext_tiny] epoch  4  train loss 0.800 acc 0.964 | val loss 0.308 acc 0.9361
+[convnext_tiny] epoch  5  train loss 0.749 acc 0.981 | val loss 0.284 acc 0.9457
+[convnext_tiny] epoch  6  train loss 0.719 acc 0.991 | val loss 0.236 acc 0.9552
+[convnext_tiny] epoch  7  train loss 0.706 acc 0.994 | val loss 0.228 acc 0.9620
+[convnext_tiny] epoch  8  train loss 0.697 acc 0.997 | val loss 0.221 acc 0.9647
+[convnext_tiny] epoch  9  train loss 0.694 acc 0.997 | val loss 0.220 acc 0.9660
+[convnext_tiny] epoch 10  train loss 0.694 acc 0.997 | val loss 0.219 acc 0.9660
+trial 24 val 0.9660  {'lr': 0.0002301478457234755, 'weight_decay': 0.006282866398937161, 'batch_size': 32, 'dropout': 
+0.011401935514848749, 'label_smoothing': 0.1, 'aug_strength': 1.437838819862168, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.677 acc 0.703 | val loss 0.693 acc 0.8071
+[convnext_tiny] epoch  2  train loss 1.271 acc 0.796 | val loss 0.600 acc 0.8288
+[convnext_tiny] epoch  3  train loss 1.165 acc 0.831 | val loss 0.587 acc 0.8207
+[convnext_tiny] epoch  4  train loss 1.031 acc 0.881 | val loss 0.530 acc 0.8709
+[convnext_tiny] epoch  5  train loss 0.908 acc 0.921 | val loss 0.366 acc 0.9158
+[convnext_tiny] epoch  6  train loss 0.822 acc 0.951 | val loss 0.426 acc 0.9062
+[convnext_tiny] epoch  7  train loss 0.756 acc 0.977 | val loss 0.328 acc 0.9321
+[convnext_tiny] epoch  8  train loss 0.713 acc 0.992 | val loss 0.353 acc 0.9198
+[convnext_tiny] epoch  9  train loss 0.708 acc 0.994 | val loss 0.289 acc 0.9470
+[convnext_tiny] epoch 10  train loss 0.698 acc 0.996 | val loss 0.290 acc 0.9470
+trial 25 val 0.9470  {'lr': 0.00046680134152668256, 'weight_decay': 0.001550116044151982, 'batch_size': 16, 'dropout': 
+0.24332916541908017, 'label_smoothing': 0.1, 'aug_strength': 1.4067396824624743, 'freeze_stages': 1}
+[convnext_tiny] epoch  1  train loss 1.734 acc 0.682 | val loss 0.271 acc 0.9185
+[convnext_tiny] epoch  2  train loss 0.566 acc 0.945 | val loss 0.220 acc 0.9334
+[convnext_tiny] epoch  3  train loss 0.478 acc 0.969 | val loss 0.192 acc 0.9579
+[convnext_tiny] epoch  4  train loss 0.451 acc 0.981 | val loss 0.197 acc 0.9470
+[convnext_tiny] epoch  5  train loss 0.403 acc 0.995 | val loss 0.178 acc 0.9606
+[convnext_tiny] epoch  6  train loss 0.397 acc 0.997 | val loss 0.181 acc 0.9592
+[convnext_tiny] epoch  7  train loss 0.388 acc 0.999 | val loss 0.174 acc 0.9606
+[convnext_tiny] epoch  8  train loss 0.384 acc 1.000 | val loss 0.168 acc 0.9606
+[convnext_tiny] early stop at epoch 8 (best 0.9606 @ 5)
+trial 26 val 0.9606  {'lr': 0.00022273771177609166, 'weight_decay': 0.012288908609431224, 'batch_size': 32, 'dropout': 
+0.1657844986712761, 'label_smoothing': 0.05, 'aug_strength': 0.7810086037073067, 'freeze_stages': 3}
+[convnext_tiny] epoch  1  train loss 3.007 acc 0.354 | val loss 1.260 acc 0.8696
+[convnext_tiny] epoch  2  train loss 1.109 acc 0.906 | val loss 0.296 acc 0.9497
+[convnext_tiny] epoch  3  train loss 0.862 acc 0.957 | val loss 0.226 acc 0.9592
+[convnext_tiny] epoch  4  train loss 0.796 acc 0.977 | val loss 0.216 acc 0.9688
+[convnext_tiny] epoch  5  train loss 0.764 acc 0.986 | val loss 0.188 acc 0.9728
+[convnext_tiny] epoch  6  train loss 0.741 acc 0.995 | val loss 0.196 acc 0.9674
+[convnext_tiny] epoch  7  train loss 0.735 acc 0.995 | val loss 0.191 acc 0.9728
+[convnext_tiny] epoch  8  train loss 0.726 acc 0.996 | val loss 0.187 acc 0.9701
+[convnext_tiny] early stop at epoch 8 (best 0.9728 @ 5)
+trial 27 val 0.9728  {'lr': 3.236188660590017e-05, 'weight_decay': 0.07967507899732043, 'batch_size': 16, 'dropout': 
+0.44808038591988336, 'label_smoothing': 0.1, 'aug_strength': 0.831054215308574, 'freeze_stages': 0}
+[convnext_tiny] epoch  1  train loss 2.667 acc 0.459 | val loss 0.678 acc 0.8927
+[convnext_tiny] epoch  2  train loss 0.686 acc 0.923 | val loss 0.208 acc 0.9579
+[convnext_tiny] epoch  3  train loss 0.517 acc 0.968 | val loss 0.153 acc 0.9674
+[convnext_tiny] epoch  4  train loss 0.460 acc 0.986 | val loss 0.143 acc 0.9688
+[convnext_tiny] epoch  5  train loss 0.440 acc 0.992 | val loss 0.131 acc 0.9701
+[convnext_tiny] epoch  6  train loss 0.423 acc 0.996 | val loss 0.135 acc 0.9701
+[convnext_tiny] epoch  7  train loss 0.416 acc 0.997 | val loss 0.132 acc 0.9715
+[convnext_tiny] epoch  8  train loss 0.410 acc 0.997 | val loss 0.134 acc 0.9688
+[convnext_tiny] epoch  9  train loss 0.407 acc 0.999 | val loss 0.133 acc 0.9688
+[convnext_tiny] epoch 10  train loss 0.405 acc 0.999 | val loss 0.134 acc 0.9674
+[convnext_tiny] early stop at epoch 10 (best 0.9715 @ 7)
+trial 28 val 0.9715  {'lr': 4.390044708500796e-05, 'weight_decay': 0.035224482254706584, 'batch_size': 16, 'dropout': 
+0.3297113173459509, 'label_smoothing': 0.05, 'aug_strength': 1.090491921430324, 'freeze_stages': 3}
+[convnext_tiny] epoch  1  train loss 2.838 acc 0.431 | val loss 1.137 acc 0.8832
+[convnext_tiny] epoch  2  train loss 0.508 acc 0.921 | val loss 0.220 acc 0.9538
+[convnext_tiny] epoch  3  train loss 0.173 acc 0.967 | val loss 0.141 acc 0.9565
+[convnext_tiny] epoch  4  train loss 0.095 acc 0.982 | val loss 0.119 acc 0.9688
+[convnext_tiny] epoch  5  train loss 0.054 acc 0.995 | val loss 0.106 acc 0.9660
+[convnext_tiny] epoch  6  train loss 0.036 acc 0.999 | val loss 0.101 acc 0.9647
+[convnext_tiny] epoch  7  train loss 0.030 acc 0.997 | val loss 0.096 acc 0.9715
+[convnext_tiny] epoch  8  train loss 0.025 acc 0.999 | val loss 0.096 acc 0.9688
+[convnext_tiny] epoch  9  train loss 0.023 acc 0.999 | val loss 0.095 acc 0.9674
+[convnext_tiny] epoch 10  train loss 0.024 acc 0.999 | val loss 0.095 acc 0.9674
+[convnext_tiny] early stop at epoch 10 (best 0.9715 @ 7)
+trial 29 val 0.9715  {'lr': 4.37721270708403e-05, 'weight_decay': 0.12816538074858896, 'batch_size': 32, 'dropout': 
+0.11510699544744041, 'label_smoothing': 0.0, 'aug_strength': 0.832278704087225, 'freeze_stages': 0}
+
+
