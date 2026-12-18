@@ -1,0 +1,146 @@
+﻿
+[resnet50] epoch  1  train loss 2.005 acc 0.612 | val loss 0.568 acc 0.8668
+[resnet50] epoch  2  train loss 1.061 acc 0.876 | val loss 0.368 acc 0.9103
+[resnet50] epoch  3  train loss 0.887 acc 0.944 | val loss 0.374 acc 0.9130
+[resnet50] epoch  4  train loss 0.817 acc 0.966 | val loss 0.328 acc 0.9226
+[resnet50] epoch  5  train loss 0.783 acc 0.975 | val loss 0.343 acc 0.9266
+[resnet50] epoch  6  train loss 0.753 acc 0.987 | val loss 0.313 acc 0.9334
+[resnet50] epoch  7  train loss 0.729 acc 0.991 | val loss 0.278 acc 0.9429
+[resnet50] epoch  8  train loss 0.714 acc 0.996 | val loss 0.276 acc 0.9457
+[resnet50] epoch  9  train loss 0.700 acc 0.999 | val loss 0.269 acc 0.9524
+[resnet50] epoch 10  train loss 0.698 acc 0.999 | val loss 0.260 acc 0.9565
+[resnet50] epoch 11  train loss 0.698 acc 0.999 | val loss 0.261 acc 0.9538
+[resnet50] epoch 12  train loss 0.694 acc 0.999 | val loss 0.254 acc 0.9538
+[resnet50] epoch  1  train loss 2.565 acc 0.475 | val loss 0.375 acc 0.9022
+[resnet50] epoch  2  train loss 0.990 acc 0.911 | val loss 0.305 acc 0.9348
+[resnet50] epoch  3  train loss 0.837 acc 0.960 | val loss 0.277 acc 0.9497
+[resnet50] epoch  4  train loss 0.777 acc 0.977 | val loss 0.262 acc 0.9470
+[resnet50] epoch  5  train loss 0.754 acc 0.984 | val loss 0.255 acc 0.9538
+[resnet50] epoch  6  train loss 0.734 acc 0.991 | val loss 0.250 acc 0.9565
+[resnet50] epoch  7  train loss 0.715 acc 0.996 | val loss 0.225 acc 0.9606
+[resnet50] epoch  8  train loss 0.712 acc 0.996 | val loss 0.230 acc 0.9592
+[resnet50] epoch  9  train loss 0.702 acc 0.999 | val loss 0.236 acc 0.9620
+[resnet50] epoch 10  train loss 0.699 acc 0.999 | val loss 0.239 acc 0.9633
+[resnet50] epoch 11  train loss 0.700 acc 0.998 | val loss 0.236 acc 0.9633
+[resnet50] epoch 12  train loss 0.698 acc 0.999 | val loss 0.231 acc 0.9647
+[resnet50] epoch  1  train loss 2.031 acc 0.601 | val loss 0.665 acc 0.8329
+[resnet50] epoch  2  train loss 1.079 acc 0.875 | val loss 0.430 acc 0.8913
+[resnet50] epoch  3  train loss 0.905 acc 0.938 | val loss 0.388 acc 0.9158
+[resnet50] epoch  4  train loss 0.830 acc 0.960 | val loss 0.407 acc 0.9022
+[resnet50] epoch  5  train loss 0.789 acc 0.971 | val loss 0.295 acc 0.9348
+[resnet50] epoch  6  train loss 0.747 acc 0.986 | val loss 0.279 acc 0.9443
+[resnet50] epoch  7  train loss 0.730 acc 0.994 | val loss 0.286 acc 0.9484
+[resnet50] epoch  8  train loss 0.713 acc 0.995 | val loss 0.267 acc 0.9457
+[resnet50] epoch  9  train loss 0.705 acc 0.996 | val loss 0.290 acc 0.9484
+[resnet50] epoch 10  train loss 0.698 acc 0.999 | val loss 0.271 acc 0.9524
+[resnet50] epoch 11  train loss 0.696 acc 0.999 | val loss 0.265 acc 0.9524
+[resnet50] epoch 12  train loss 0.696 acc 0.999 | val loss 0.260 acc 0.9524
+[resnet50] epoch  1  train loss 2.609 acc 0.450 | val loss 0.386 acc 0.8927
+[resnet50] epoch  2  train loss 0.995 acc 0.906 | val loss 0.323 acc 0.9307
+[resnet50] epoch  3  train loss 0.844 acc 0.958 | val loss 0.278 acc 0.9511
+[resnet50] epoch  4  train loss 0.779 acc 0.978 | val loss 0.256 acc 0.9484
+[resnet50] epoch  5  train loss 0.754 acc 0.985 | val loss 0.252 acc 0.9579
+[resnet50] epoch  6  train loss 0.741 acc 0.988 | val loss 0.230 acc 0.9620
+[resnet50] epoch  7  train loss 0.718 acc 0.996 | val loss 0.234 acc 0.9633
+[resnet50] epoch  8  train loss 0.712 acc 0.996 | val loss 0.236 acc 0.9620
+[resnet50] epoch  9  train loss 0.705 acc 0.998 | val loss 0.244 acc 0.9620
+[resnet50] epoch 10  train loss 0.701 acc 1.000 | val loss 0.240 acc 0.9647
+[resnet50] epoch 11  train loss 0.700 acc 0.999 | val loss 0.241 acc 0.9633
+[resnet50] epoch 12  train loss 0.700 acc 0.999 | val loss 0.234 acc 0.9606
+== resnet50: val 0.9647 test 0.9289 f1 0.9273  {'parameters': 23583845, 'trainable_parameters': 23358501, 'size_MB': 
+90.27}
+[swin_t] epoch  1  train loss 1.853 acc 0.641 | val loss 0.455 acc 0.8913
+[swin_t] epoch  2  train loss 1.106 acc 0.853 | val loss 0.448 acc 0.9008
+[swin_t] epoch  3  train loss 0.971 acc 0.904 | val loss 0.427 acc 0.8954
+[swin_t] epoch  4  train loss 0.885 acc 0.947 | val loss 0.281 acc 0.9470
+[swin_t] epoch  5  train loss 0.825 acc 0.962 | val loss 0.278 acc 0.9443
+[swin_t] epoch  6  train loss 0.780 acc 0.979 | val loss 0.243 acc 0.9389
+[swin_t] epoch  7  train loss 0.750 acc 0.985 | val loss 0.239 acc 0.9511
+[swin_t] epoch  8  train loss 0.729 acc 0.994 | val loss 0.223 acc 0.9552
+[swin_t] epoch  9  train loss 0.723 acc 0.993 | val loss 0.226 acc 0.9565
+[swin_t] epoch 10  train loss 0.711 acc 0.999 | val loss 0.232 acc 0.9565
+[swin_t] epoch 11  train loss 0.714 acc 0.996 | val loss 0.232 acc 0.9565
+[swin_t] epoch 12  train loss 0.708 acc 0.998 | val loss 0.231 acc 0.9565
+[swin_t] early stop at epoch 12 (best 0.9565 @ 9)
+[swin_t] epoch  1  train loss 2.248 acc 0.529 | val loss 0.395 acc 0.8927
+[swin_t] epoch  2  train loss 0.995 acc 0.899 | val loss 0.262 acc 0.9361
+[swin_t] epoch  3  train loss 0.877 acc 0.945 | val loss 0.257 acc 0.9375
+[swin_t] epoch  4  train loss 0.832 acc 0.964 | val loss 0.211 acc 0.9606
+[swin_t] epoch  5  train loss 0.789 acc 0.977 | val loss 0.218 acc 0.9511
+[swin_t] epoch  6  train loss 0.767 acc 0.984 | val loss 0.203 acc 0.9620
+[swin_t] epoch  7  train loss 0.747 acc 0.992 | val loss 0.213 acc 0.9497
+[swin_t] epoch  8  train loss 0.737 acc 0.993 | val loss 0.202 acc 0.9552
+[swin_t] epoch  9  train loss 0.730 acc 0.996 | val loss 0.203 acc 0.9592
+[swin_t] early stop at epoch 9 (best 0.9620 @ 6)
+[swin_t] epoch  1  train loss 1.855 acc 0.634 | val loss 0.400 acc 0.9049
+[swin_t] epoch  2  train loss 1.134 acc 0.849 | val loss 0.437 acc 0.8845
+[swin_t] epoch  3  train loss 1.052 acc 0.878 | val loss 0.409 acc 0.8818
+[swin_t] epoch  4  train loss 0.956 acc 0.915 | val loss 0.345 acc 0.9117
+[swin_t] epoch  5  train loss 0.874 acc 0.945 | val loss 0.340 acc 0.9212
+[swin_t] epoch  6  train loss 0.834 acc 0.958 | val loss 0.285 acc 0.9402
+[swin_t] epoch  7  train loss 0.778 acc 0.980 | val loss 0.256 acc 0.9457
+[swin_t] epoch  8  train loss 0.751 acc 0.985 | val loss 0.237 acc 0.9497
+[swin_t] epoch  9  train loss 0.734 acc 0.992 | val loss 0.240 acc 0.9497
+[swin_t] epoch 10  train loss 0.717 acc 0.998 | val loss 0.220 acc 0.9552
+[swin_t] epoch 11  train loss 0.717 acc 0.996 | val loss 0.223 acc 0.9538
+[swin_t] epoch 12  train loss 0.713 acc 0.996 | val loss 0.222 acc 0.9538
+[swin_t] epoch  1  train loss 2.261 acc 0.530 | val loss 0.378 acc 0.9008
+[swin_t] epoch  2  train loss 1.012 acc 0.889 | val loss 0.292 acc 0.9307
+[swin_t] epoch  3  train loss 0.902 acc 0.935 | val loss 0.242 acc 0.9375
+[swin_t] epoch  4  train loss 0.850 acc 0.956 | val loss 0.229 acc 0.9484
+[swin_t] epoch  5  train loss 0.798 acc 0.977 | val loss 0.223 acc 0.9429
+[swin_t] epoch  6  train loss 0.774 acc 0.981 | val loss 0.204 acc 0.9565
+[swin_t] epoch  7  train loss 0.750 acc 0.991 | val loss 0.205 acc 0.9552
+[swin_t] epoch  8  train loss 0.735 acc 0.993 | val loss 0.206 acc 0.9579
+[swin_t] epoch  9  train loss 0.730 acc 0.994 | val loss 0.204 acc 0.9633
+[swin_t] epoch 10  train loss 0.723 acc 0.997 | val loss 0.204 acc 0.9633
+[swin_t] epoch 11  train loss 0.724 acc 0.995 | val loss 0.199 acc 0.9674
+[swin_t] epoch 12  train loss 0.721 acc 0.998 | val loss 0.199 acc 0.9660
+== swin_t: val 0.9674 test 0.9319 f1 0.9309  {'parameters': 27547807, 'trainable_parameters': 27547807, 'size_MB': 
+105.37}
+[convnext_tiny] epoch  1  train loss 1.799 acc 0.703 | val loss 0.368 acc 0.9103
+[convnext_tiny] epoch  2  train loss 0.916 acc 0.922 | val loss 0.308 acc 0.9253
+[convnext_tiny] epoch  3  train loss 0.830 acc 0.952 | val loss 0.294 acc 0.9307
+[convnext_tiny] epoch  4  train loss 0.765 acc 0.975 | val loss 0.255 acc 0.9457
+[convnext_tiny] epoch  5  train loss 0.742 acc 0.982 | val loss 0.292 acc 0.9416
+[convnext_tiny] epoch  6  train loss 0.713 acc 0.990 | val loss 0.269 acc 0.9389
+[convnext_tiny] epoch  7  train loss 0.706 acc 0.993 | val loss 0.267 acc 0.9443
+[convnext_tiny] early stop at epoch 7 (best 0.9457 @ 4)
+[convnext_tiny] epoch  1  train loss 2.367 acc 0.572 | val loss 0.368 acc 0.9253
+[convnext_tiny] epoch  2  train loss 0.888 acc 0.937 | val loss 0.249 acc 0.9484
+[convnext_tiny] epoch  3  train loss 0.776 acc 0.981 | val loss 0.199 acc 0.9660
+[convnext_tiny] epoch  4  train loss 0.741 acc 0.986 | val loss 0.228 acc 0.9552
+[convnext_tiny] epoch  5  train loss 0.717 acc 0.996 | val loss 0.194 acc 0.9742
+[convnext_tiny] epoch  6  train loss 0.706 acc 0.997 | val loss 0.195 acc 0.9674
+[convnext_tiny] epoch  7  train loss 0.699 acc 0.999 | val loss 0.219 acc 0.9620
+[convnext_tiny] epoch  8  train loss 0.694 acc 1.000 | val loss 0.194 acc 0.9715
+[convnext_tiny] early stop at epoch 8 (best 0.9742 @ 5)
+[convnext_tiny] epoch  1  train loss 1.811 acc 0.701 | val loss 0.352 acc 0.9076
+[convnext_tiny] epoch  2  train loss 0.945 acc 0.909 | val loss 0.360 acc 0.9226
+[convnext_tiny] epoch  3  train loss 0.833 acc 0.952 | val loss 0.304 acc 0.9212
+[convnext_tiny] epoch  4  train loss 0.788 acc 0.966 | val loss 0.289 acc 0.9266
+[convnext_tiny] epoch  5  train loss 0.741 acc 0.985 | val loss 0.275 acc 0.9389
+[convnext_tiny] epoch  6  train loss 0.730 acc 0.983 | val loss 0.292 acc 0.9389
+[convnext_tiny] epoch  7  train loss 0.706 acc 0.993 | val loss 0.288 acc 0.9416
+[convnext_tiny] epoch  8  train loss 0.695 acc 0.995 | val loss 0.245 acc 0.9579
+[convnext_tiny] epoch  9  train loss 0.688 acc 0.998 | val loss 0.250 acc 0.9579
+[convnext_tiny] epoch 10  train loss 0.685 acc 0.999 | val loss 0.238 acc 0.9620
+[convnext_tiny] epoch 11  train loss 0.682 acc 1.000 | val loss 0.240 acc 0.9565
+[convnext_tiny] epoch 12  train loss 0.683 acc 0.999 | val loss 0.240 acc 0.9565
+[convnext_tiny] epoch  1  train loss 2.390 acc 0.565 | val loss 0.376 acc 0.9239
+[convnext_tiny] epoch  2  train loss 0.895 acc 0.936 | val loss 0.248 acc 0.9524
+[convnext_tiny] epoch  3  train loss 0.783 acc 0.977 | val loss 0.204 acc 0.9606
+[convnext_tiny] epoch  4  train loss 0.750 acc 0.984 | val loss 0.230 acc 0.9565
+[convnext_tiny] epoch  5  train loss 0.719 acc 0.994 | val loss 0.209 acc 0.9606
+[convnext_tiny] epoch  6  train loss 0.708 acc 0.997 | val loss 0.200 acc 0.9647
+[convnext_tiny] epoch  7  train loss 0.699 acc 0.999 | val loss 0.221 acc 0.9592
+[convnext_tiny] epoch  8  train loss 0.693 acc 0.999 | val loss 0.199 acc 0.9660
+[convnext_tiny] epoch  9  train loss 0.692 acc 0.999 | val loss 0.202 acc 0.9715
+[convnext_tiny] epoch 10  train loss 0.692 acc 0.999 | val loss 0.196 acc 0.9701
+[convnext_tiny] epoch 11  train loss 0.690 acc 0.999 | val loss 0.196 acc 0.9715
+[convnext_tiny] epoch 12  train loss 0.689 acc 0.999 | val loss 0.196 acc 0.9715
+[convnext_tiny] early stop at epoch 12 (best 0.9715 @ 9)
+== convnext_tiny: val 0.9742 test 0.9414 f1 0.9403  {'parameters': 27848581, 'trainable_parameters': 27605797, 
+'size_MB': 106.3}
+
+
