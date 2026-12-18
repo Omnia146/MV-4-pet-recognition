@@ -1,0 +1,22 @@
+item,n_features,extraction_ms_per_image,feature_matrix_MB_all_splits,selection_seconds,predict_ms_per_image,hardware
+features: colour,90.0,14.015294055747805,2.5230789184570312,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: lbp,590.0,7.363333661744591,16.540184020996094,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: glcm,40.0,7.9634256793472415,1.121368408203125,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: hog,1764.0,7.327819089650605,49.45234680175781,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: phog,144.0,7.582945889969719,4.03692626953125,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: handcrafted,2628.0,32.61050737094336,73.67390441894531,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: backbone,384.0,4.035613824728641,10.76513671875,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: bovw,200.0,11.80289585597719,5.606842041015625,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+features: all,3212.0,48.449017051649186,90.04588317871094,,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+mRMR k=20,20.0,,,0.43512209999607876,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+mRMR k=50,50.0,,,0.5381386999943061,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+mRMR k=100,100.0,,,0.6855021000010311,,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=1 euclidean (mean over feature sets),,,,,0.051330392780345575,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=3 cosine (mean over feature sets),,,,,0.06590434782412849,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=3 euclidean (mean over feature sets),,,,,0.0769883001223189,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=5 cosine (mean over feature sets),,,,,0.06603306159363917,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=5 euclidean (mean over feature sets),,,,,0.07551603260688591,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=9 cosine (mean over feature sets),,,,,0.07220911835656148,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=9 euclidean (mean over feature sets),,,,,0.07496257548273601,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=15 cosine (mean over feature sets),,,,,0.072757185989758,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU
+K-NN K=15 euclidean (mean over feature sets),,,,,0.0702766304334216,AMD Ryzen 7 4800H with Radeon Graphics / NVIDIA GeForce RTX 3050 Ti Laptop GPU

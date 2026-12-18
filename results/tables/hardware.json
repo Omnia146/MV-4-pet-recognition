@@ -1,0 +1,10 @@
+{
+  "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+  "logical_cores": 16,
+  "os": "Windows 11",
+  "python": "3.14.5",
+  "ram_gb": 15.4,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_vram_gb": 4.0
+}

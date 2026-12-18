@@ -34,8 +34,22 @@ def chosen_preprocessing() -> PreprocessConfig:
     return PreprocessConfig(c["filter"], c["contrast"], bool(c["normalise"]), int(c["size"]))
 
 
+def _cached(method: str, key: str | None = None) -> bool:
+    """True when the matrices and meta of ``method`` already exist (and match the preprocessing key)."""
+    from cse480.features_io import load_meta
+
+    if not all((FEATURES_DIR / f"{method}_{s}_{a}.npy").exists() for s in SPLITS for a in ("X", "y")) or not (FEATURES_DIR / f"{method}_meta.json").exists():
+        return False
+    return key is None or load_meta(method).get("preprocessing_key") == key
+
+
 def extract_handcrafted(cfg: PreprocessConfig, params: HandcraftedParams) -> dict:
     meta = {"preprocessing": cfg.describe(), "preprocessing_key": cfg.key(), "resolution": f"{cfg.size}x{cfg.size}", "params": params.to_dict()}
+    if _cached("handcrafted", cfg.key()):
+        print("handcrafted: cached")
+        from cse480.features_io import load_meta
+
+        return load_meta("handcrafted")
     times = {}
     for split in SPLITS:
         X, y, per_image = extract_handcrafted_split(split, cfg, params)
@@ -56,6 +70,11 @@ def extract_handcrafted(cfg: PreprocessConfig, params: HandcraftedParams) -> dic
 def extract_backbone() -> dict:
     import torch
 
+    if _cached("backbone"):
+        print("backbone: cached")
+        from cse480.features_io import load_meta
+
+        return load_meta("backbone")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model = bb.load_backbone(device)
     info = bb.backbone_info(model)

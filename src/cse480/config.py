@@ -53,8 +53,17 @@ def hardware_description() -> dict:
     """Describe the machine the experiments ran on (for Table 1.5 and the report)."""
     import platform
 
+    cpu = platform.processor() or "unknown"
+    if platform.system() == "Windows":
+        try:
+            import winreg
+
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+                cpu = winreg.QueryValueEx(k, "ProcessorNameString")[0].strip()
+        except OSError:
+            pass
     info = {
-        "cpu": platform.processor() or "unknown",
+        "cpu": cpu,
         "logical_cores": os.cpu_count(),
         "os": f"{platform.system()} {platform.release()}",
         "python": platform.python_version(),

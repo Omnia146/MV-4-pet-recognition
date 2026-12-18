@@ -1,0 +1,47 @@
+{
+  "colour": {
+    "K": 5,
+    "metric": "cosine",
+    "val_acc": 0.12771739130434784
+  },
+  "lbp": {
+    "K": 9,
+    "metric": "cosine",
+    "val_acc": 0.17119565217391305
+  },
+  "glcm": {
+    "K": 15,
+    "metric": "cosine",
+    "val_acc": 0.08288043478260869
+  },
+  "hog": {
+    "K": 3,
+    "metric": "cosine",
+    "val_acc": 0.14402173913043478
+  },
+  "phog": {
+    "K": 3,
+    "metric": "cosine",
+    "val_acc": 0.12228260869565218
+  },
+  "handcrafted": {
+    "K": 3,
+    "metric": "cosine",
+    "val_acc": 0.17798913043478262
+  },
+  "backbone": {
+    "K": 5,
+    "metric": "cosine",
+    "val_acc": 0.9130434782608695
+  },
+  "bovw": {
+    "K": 15,
+    "metric": "cosine",
+    "val_acc": 0.11005434782608696
+  },
+  "all": {
+    "K": 15,
+    "metric": "cosine",
+    "val_acc": 0.6603260869565217
+  }
+}

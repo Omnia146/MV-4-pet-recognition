@@ -1,0 +1,46 @@
+{
+  "backbone": {
+    "parameters": 21665664,
+    "input": "3x224x224",
+    "output": "384"
+  },
+  "resnet50": {
+    "parameters": 23583845,
+    "trainable_parameters": 23358501,
+    "size_MB": 90.26,
+    "freeze_stages": 2,
+    "input": "3x224x224",
+    "output": "37"
+  },
+  "swin_t": {
+    "parameters": 27547807,
+    "trainable_parameters": 27318217,
+    "size_MB": 105.37,
+    "freeze_stages": 2,
+    "input": "3x224x224",
+    "output": "37"
+  },
+  "convnext_tiny": {
+    "parameters": 27848581,
+    "trainable_parameters": 27605797,
+    "size_MB": 106.29,
+    "freeze_stages": 2,
+    "input": "3x224x224",
+    "output": "37"
+  },
+  "unet": {
+    "parameters": 24436659,
+    "encoder_parameters": 21284672,
+    "decoder_and_head_parameters": 3151987,
+    "size_MB": 93.22,
+    "input": "3x256x256",
+    "output": "3x256x256"
+  },
+  "maskrcnn": {
+    "parameters": 43922395,
+    "trainable_parameters": 43699995,
+    "size_MB": 167.55,
+    "input": "3xHxW, resized to shorter side 512",
+    "output": "boxes, labels, scores, masks"
+  }
+}

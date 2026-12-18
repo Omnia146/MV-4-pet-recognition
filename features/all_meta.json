@@ -1,0 +1,8 @@
+{
+  "n_features": 3212,
+  "composition": {
+    "handcrafted": 2628,
+    "backbone": 384,
+    "bovw": 200
+  }
+}

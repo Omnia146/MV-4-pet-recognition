@@ -232,10 +232,15 @@ def main() -> None:
     r.p(
         f"Interpretation. mRMR reduces ALL from {fd['n_features']} to {mrmr['chosen_k']} columns and the K-NN accuracy goes from {fmt_pct(all_row['test_acc_knn'])} (ALL) to "
         f"{fmt_pct(mr_best['test_acc_knn'])} on TEST, i.e. selection removes the noisy handcrafted dimensions that dragged ALL below the backbone alone. "
-        f"The selected set is dominated by backbone dimensions ({int(mr_best['n_backbone'])}/{mrmr['chosen_k']}); the handcrafted features that survive are mostly "
-        + ", ".join(f"{f} ({int(mr_best['n_' + f])})" for f in ("colour", "lbp", "glcm", "hog", "phog") if mr_best["n_" + f] > 0)
-        + ". The F-statistic relevance favours features whose class means differ strongly relative to their within-class spread, and the correlation penalty keeps mRMR from picking "
-        "many near-duplicate HOG or LBP bins. Selection time grows roughly linearly with k because each greedy step recomputes correlations with the newly added feature."
+        f"The selected set is dominated by backbone dimensions ({int(mr_best['n_backbone'])}/{mrmr['chosen_k']}); "
+        + (
+            "the handcrafted features that survive are " + ", ".join(f"{f} ({int(mr_best['n_' + f])})" for f in ("colour", "lbp", "glcm", "hog", "phog") if mr_best["n_" + f] > 0) + ". "
+            if any(mr_best["n_" + f] > 0 for f in ("colour", "lbp", "glcm", "hog", "phog"))
+            else "no handcrafted or BoVW column has a high enough F-statistic to enter the ranking before the backbone dimensions, so none is selected at any k. "
+        )
+        + "The F-statistic relevance favours features whose class means differ strongly relative to their within-class spread; the backbone dimensions win by orders of magnitude "
+        "and are nearly uncorrelated with each other, so the redundancy penalty barely reorders them. Selection time grows roughly linearly with k because each greedy step "
+        f"recomputes correlations with the newly added feature (implementation used: {mrmr.get('implementation_used', 'library')})."
     )
 
     r.h2("Table 1.5: cost")

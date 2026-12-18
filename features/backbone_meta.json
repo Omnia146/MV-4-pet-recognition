@@ -1,0 +1,14 @@
+{
+  "network": "DeiT-Small/16 (Touvron et al. 2021)",
+  "timm_name": "deit_small_patch16_224.fb_in1k",
+  "weights": "timm fb_in1k (ImageNet-1k, distilled-free DeiT-S)",
+  "input": "3x224x224, ImageNet mean/std",
+  "output": "384-d class token after final LayerNorm (head removed)",
+  "parameters": 21665664,
+  "trainable_parameters": 0,
+  "device": "cuda",
+  "seconds_per_image": 0.004035613824728641,
+  "preprocessing": "resize 224x224, ImageNet mean/std",
+  "resolution": "224x224",
+  "n_features": 384
+}

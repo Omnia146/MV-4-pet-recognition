@@ -1,0 +1,54 @@
+{
+  "preprocessing": "resize 128x128 (area) -> per-image intensity normalisation",
+  "preprocessing_key": "f-none_c-none_n-1_s-128",
+  "resolution": "128x128",
+  "params": {
+    "colour": {
+      "rgb_bins": 16,
+      "hue_bins": 18
+    },
+    "lbp": {
+      "P": 8,
+      "R": 1.0,
+      "grid": [
+        3,
+        3
+      ]
+    },
+    "glcm": {
+      "levels": 8,
+      "distances": [
+        1,
+        2
+      ],
+      "angles": [
+        0,
+        45,
+        90,
+        135
+      ]
+    },
+    "hog": {
+      "cells_per_side": 8,
+      "block": 2,
+      "bins": 9
+    },
+    "phog": {
+      "cells_per_side": 8,
+      "bins": 9,
+      "pool": 4
+    }
+  },
+  "seconds_per_image": {
+    "colour": 0.011104716304368654,
+    "lbp": 0.004452755910365439,
+    "glcm": 0.00505284792796809,
+    "hog": 0.004417241338271454,
+    "phog": 0.004672368138590568,
+    "preprocess": 0.002910577751379151,
+    "load": 0.0060052109034665554,
+    "handcrafted": 0.029699929619564205
+  },
+  "n_features": 1764,
+  "seconds_per_image_family": 0.007327819089650605
+}
