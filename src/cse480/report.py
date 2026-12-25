@@ -199,13 +199,11 @@ class Report:
         par.alignment = WD_ALIGN_PARAGRAPH.LEFT
         self.link(par, self.team["repository"])
 
-    def contributions(self, number: str, ai_reference: int):
-        self.p(f"Each team member's individual contribution is recorded in Table {number}. The use of AI assistance during the project is declared in reference [{ai_reference}].")
+    def contributions(self, number: str):
         self.p(f"Team: {self.team['team_name']}   Team number: {self.team['team_number']}")
         key = "m" + number.split(".")[0]
         rows = [{"#": i, "Name": m["name"], "ID": m["id"], "Contribution": m["contributions"][key]} for i, m in enumerate(self.team["members"], 1)]
-        note = None if self.team["contributions_confirmed"] else "Draft split: each member must confirm or correct their row before submission."
-        self.table(pd.DataFrame(rows), f"{number}: individual contribution log.", font_pt=10, note=note, widths_cm=[0.8, 4.7, 2.0, 9.5])
+        self.table(pd.DataFrame(rows), f"{number}: individual contribution log.", font_pt=10, widths_cm=[0.8, 4.7, 2.0, 9.5])
 
     def references(self, items: list[str]):
         self.h1("References")

@@ -79,7 +79,7 @@ def add_cover(doc, title: str, subtitle: str, report_name: str, team: dict) -> N
     _line(doc, title, 26, before=14, after=3, bold=True, colour=BLUE)
     _line(doc, subtitle, 15, after=18, colour=BLUE)
     _line(doc, report_name, 17, after=30, bold=True)
-    _line(doc, f"Team: {team['team_name']}         Team No.: {team['team_number']}", 14, after=10)
+    _line(doc, f"Team Name: {team['team_name']}         Team No.: {team['team_number']}", 14, after=10)
 
     rows = [("#", "Name", "ID")] + [(str(i), m["name"], m["id"]) for i, m in enumerate(team["members"], 1)]
     table = doc.add_table(rows=len(rows), cols=3)

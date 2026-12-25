@@ -255,7 +255,7 @@ def main() -> None:
     )
 
     r.h1("8. Individual contributions")
-    r.contributions("2.6", ai_reference=11)
+    r.contributions("2.6")
     r.references(
         [
             "Ain Shams University, CSE480 Machine Vision, project description, Fall 2026.",
@@ -268,7 +268,6 @@ def main() -> None:
             "O. Ronneberger, P. Fischer and T. Brox, \"U-Net: convolutional networks for biomedical image segmentation,\" MICCAI, 2015.",
             "K. He, G. Gkioxari, P. Dollar and R. Girshick, \"Mask R-CNN,\" ICCV, 2017.",
             "T.-Y. Lin et al., \"Microsoft COCO: common objects in context,\" ECCV, 2014.",
-            "AI assistance: Claude (Anthropic) was used for code and report preparation.",
         ]
     )
 

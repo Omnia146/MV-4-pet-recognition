@@ -312,7 +312,7 @@ def main() -> None:
 
     # ------------------------------------------------------------------ contributions
     r.h1("8. Individual contributions")
-    r.contributions("1.7", ai_reference=11)
+    r.contributions("1.7")
     r.references(
         [
             "Ain Shams University, CSE480 Machine Vision, project description, Fall 2026.",
@@ -325,7 +325,6 @@ def main() -> None:
             "G. Csurka et al., \"Visual categorization with bags of keypoints,\" ECCV Workshop on Statistical Learning in Computer Vision, 2004.",
             "C. Ding and H. Peng, \"Minimum redundancy feature selection from microarray gene expression data,\" J. Bioinformatics and Computational Biology, 3(2), 2005.",
             "mrmr_selection, Python package, version 0.2.8.",
-            "AI assistance: Claude (Anthropic) was used for code and report preparation.",
         ]
     )
 

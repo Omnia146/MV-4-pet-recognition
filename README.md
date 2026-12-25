@@ -2,7 +2,7 @@
 
 Ain Shams University, Faculty of Engineering, Mechatronics Department.
 
-**Team PawSight (No. 6):** Nouran Mohamed Shaker, Omnia Raafat Sweed Awad Abo Sweed, Seif Hosny Ahmed Alsaid, Hany Rafat Talaat Beshir.
+**Vision Team (No. 6):** Nouran Mohamed Shaker, Omnia Raafat Sweed Awad Abo Sweed, Seif Hosny Ahmed Alsaid, Hany Rafat Talaat Beshir.
 Submitted to Dr Hossam Eldin Hassan and Eng. Sara Abdelaziz.
 
 Two milestones on the Oxford-IIIT Pet dataset (37 breeds, 7,349 images, trimap masks):

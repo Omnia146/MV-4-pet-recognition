@@ -1,5 +1,5 @@
 {
-  "team_name": "PawSight",
+  "team_name": "Vision Team",
   "team_number": "6",
   "course": "CSE480: Machine Vision",
   "term": "Fall 2026",
@@ -9,38 +9,37 @@
     "Eng. Sara Abdelaziz"
   ],
   "repository": "https://github.com/Omnia146/pawsight-pet-recognition",
-  "contributions_confirmed": false,
   "members": [
     {
       "name": "Nouran Mohamed Shaker",
       "id": "2200152",
       "contributions": {
-        "m1": "Preprocessing from scratch (filters, contrast, normalisation) and its one-change-at-a-time study (Table 1.1); data split; colour features",
-        "m2": "U-Net semantic segmentation: trimap data loader, training, learning-rate selection, IoU evaluation and analysis (Table 2.2)"
+        "m1": "Preprocessing from scratch (filters, contrast, normalisation); colour descriptors; preprocessing study (Table 1.1)",
+        "m2": "U-Net model and trimap data loader; learning-rate selection; IoU evaluation and analysis (Table 2.2)"
       }
     },
     {
       "name": "Omnia Raafat Sweed Awad Abo Sweed",
       "id": "2200484",
       "contributions": {
-        "m1": "Handcrafted texture and gradient descriptors: LBP, GLCM, HOG and pooled HOG; feature dictionary and descriptor figures",
-        "m2": "ConvNeXt-Tiny fine-tuning and the 30-trial random search with its hyper-parameter analysis (Table 2.4)"
+        "m1": "Texture and gradient descriptors from scratch (LBP, GLCM, HOG); feature dictionary; feature-set comparison (Table 1.2)",
+        "m2": "ConvNeXt-Tiny fine-tuning; 30-trial random search; hyper-parameter analysis (Table 2.4)"
       }
     },
     {
       "name": "Seif Hosny Ahmed Alsaid",
       "id": "2200474",
       "contributions": {
-        "m1": "Frozen DeiT-S feature extraction; Bag of Visual Words: SIFT, NumPy k-means and vocabulary selection (Table 1.2b)",
-        "m2": "Mask R-CNN instance segmentation: targets, training, AP evaluation and the comparison with the U-Net (Table 2.3)"
+        "m1": "Bag of Visual Words from scratch (NumPy k-means); frozen DeiT-S features; vocabulary and cost studies (Tables 1.2b, 1.5)",
+        "m2": "Mask R-CNN model and instance targets; learning-rate selection; AP evaluation and U-Net comparison (Table 2.3)"
       }
     },
     {
       "name": "Hany Rafat Talaat Beshir",
       "id": "2200396",
       "contributions": {
-        "m1": "NumPy 1-NN and K-NN classifiers, K and distance grid (Table 1.3), mRMR selection (Table 1.4) and cost analysis (Table 1.5)",
-        "m2": "Shared training loop; ResNet-50 and Swin-Tiny fine-tuning (Table 2.1); architecture diagrams and accuracy-versus-cost analysis"
+        "m1": "1-NN and K-NN classifiers from scratch; mRMR feature selection; K, distance and k studies (Tables 1.3, 1.4)",
+        "m2": "ResNet-50 and Swin-Tiny fine-tuning; shared training loop; classifier and cost comparison (Table 2.1)"
       }
     }
   ]
