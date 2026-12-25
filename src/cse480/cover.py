@@ -1,7 +1,7 @@
 """Cover page for the milestone reports (logos, titles, team table, submission details).
 
-The first section of the document holds only the cover and has the double blue page
-border; the report body starts in a second section without a border.
+The first section of the document holds only the cover, so that it has no page number.
+Every page has the double blue border.
 """
 
 from __future__ import annotations
@@ -97,4 +97,5 @@ def add_cover(doc, title: str, subtitle: str, report_name: str, team: dict) -> N
     _line(doc, team["date"], 12, before=18)
 
     doc.add_section(WD_SECTION.NEW_PAGE)
-    _page_border(doc.sections[0])  # only the cover section; the body has no border
+    for section in doc.sections:
+        _page_border(section)

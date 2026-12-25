@@ -21,7 +21,6 @@ def team():
 
 def main() -> None:
     info = team()
-    members = info["members"]
     splits = load_json("splits_info")
     t11 = pd.read_csv(T / "table_1_1_preprocessing.csv")
     pre = load_json("preprocessing_choice")
@@ -47,7 +46,12 @@ def main() -> None:
     bb_row = t12[t12["feature_set"] == "backbone"].iloc[0]
     bovw_row = t12[t12["feature_set"] == "bovw"].iloc[0]
 
-    r = Report("Oxford-IIIT Pet Recognition", "Features and Nearest-Neighbour Classification", "Milestone 1 Report", info)
+    r = Report("Oxford-IIIT Pet Recognition", "Features and Nearest-Neighbour Classification", "Milestone 1 Report", info, abstract=(
+        "This report presents breed recognition on the Oxford-IIIT Pet dataset (37 breeds) with fixed features and nearest-neighbour classifiers. Preprocessing, handcrafted colour, texture and "
+        "gradient descriptors, a Bag of Visual Words and the 1-NN and K-NN classifiers were written from scratch in NumPy and compared with the embedding of a frozen DeiT-S transformer. "
+        f"All settings were chosen on a validation set and tested on {splits['sizes']['test']:,} images. The frozen backbone reaches {fmt_pct(bb_row['test_acc_knn'])} test accuracy, against {fmt_pct(hc_row['test_acc_knn'])} for all "
+        f"handcrafted features and {fmt_pct(bovw_row['test_acc_knn'])} for the Bag of Visual Words. mRMR selection of {mrmr['chosen_k']} out of {fd['n_features']} features recovers {fmt_pct(mr_best['test_acc_knn'])}, because it keeps only backbone features."
+    ))
 
     # ------------------------------------------------------------------ summary
     r.h1("1. Summary")
@@ -72,12 +76,13 @@ def main() -> None:
             f"and cosine distance was at least as good as Euclidean for every feature set at its best K.",
         ]
     )
+    r.repository("Code, cached features, results and the demonstration notebook are available at")
     r.page_break()
 
     # ------------------------------------------------------------------ data
     r.h1("2. Data and splits")
     r.p(
-        "Oxford-IIIT Pet contains 7,349 colour images of 37 cat and dog breeds (about 200 per breed) at varying sizes, each with a breed label "
+        "Oxford-IIIT Pet [2] contains 7,349 colour images of 37 cat and dog breeds (about 200 per breed) at varying sizes, each with a breed label "
         "and a trimap (pet, background, border). We downloaded it with torchvision.datasets.OxfordIIITPet. The official trainval list "
         f"(3,680 images) was split once into TRAIN and VAL by our own seeded stratified split (per breed, a random 20% of its images goes to VAL, seed {SEED}); the official test "
         "list is TEST. The three index files splits/train.txt, splits/val.txt and splits/test.txt hold one '<image_id> <label>' line per image "
@@ -102,11 +107,11 @@ def main() -> None:
         [
             f"Family A, colour ({len([e for e in fd['features'] if e['family'] == 'colour'])} values): mean, standard deviation, skewness and excess kurtosis of each RGB and HSV channel (24), "
             f"a {p['colour']['rgb_bins']}-bin histogram per RGB channel (48) and an {p['colour']['hue_bins']}-bin hue histogram; histograms are normalised to sum to one.",
-            f"Family B, texture: uniform LBP with P={p['lbp']['P']} neighbours on a circle of radius R={p['lbp']['R']} sampled bilinearly, 59 bins "
+            f"Family B, texture: uniform LBP [3] with P={p['lbp']['P']} neighbours on a circle of radius R={p['lbp']['R']} sampled bilinearly, 59 bins "
             f"(58 uniform patterns + 1 bin for all non-uniform), on the whole image and on a {p['lbp']['grid'][0]}x{p['lbp']['grid'][1]} grid (590 values); "
-            f"GLCM on grey quantised to {p['glcm']['levels']} levels for distances {p['glcm']['distances']} and angles {p['glcm']['angles']} degrees, symmetric and normalised, "
+            f"GLCM [4] on grey quantised to {p['glcm']['levels']} levels for distances {p['glcm']['distances']} and angles {p['glcm']['angles']} degrees, symmetric and normalised, "
             "with contrast, homogeneity, energy, correlation and entropy (40 values).",
-            f"Family C, gradients: HOG with centred-difference gradients, {p['hog']['bins']} unsigned orientation bins with linear interpolation between bins, "
+            f"Family C, gradients: HOG [5] with centred-difference gradients, {p['hog']['bins']} unsigned orientation bins with linear interpolation between bins, "
             f"{p['hog']['cells_per_side']}x{p['hog']['cells_per_side']} cells (cell size = image size / 8 so the length is resolution-independent), "
             f"{p['hog']['block']}x{p['hog']['block']}-cell blocks with stride one cell and L2-Hys normalisation (1764 values); "
             f"and a pooled HOG that average-pools the cell histograms to {p['phog']['pool']}x{p['phog']['pool']} and L2-normalises (144 values).",
@@ -115,14 +120,14 @@ def main() -> None:
     r.h2("3.3 Method 2: frozen pretrained transformer")
     bb = ext["backbone"]
     r.p(
-        f"{bb['network']}, timm name {bb['timm_name']}, weights {bb['weights']}. Images are resized to 224x224 and normalised with the ImageNet mean and standard deviation; "
+        f"{bb['network']}, timm name {bb['timm_name']}, weights {bb['weights']} [6]. Images are resized to 224x224 and normalised with the ImageNet mean and standard deviation; "
         f"the classification head is removed so the forward pass returns the {bb['output']}. The network has {bb['parameters'] / 1e6:.1f} M parameters, all frozen; "
         "vectors were computed once with mixed precision on the GPU and cached to features/backbone_<split>_X.npy."
     )
     r.h2("3.4 Method 3: Bag of Visual Words")
     bv = ext["bovw"]
     r.p(
-        f"SIFT keypoints and descriptors (OpenCV) on the 224x224 grey image. A random subsample of at most {bv['max_descriptors_per_image_for_kmeans']} descriptors per TRAIN image "
+        f"The method follows [8]: SIFT keypoints and descriptors [7] (OpenCV) on the 224x224 grey image. A random subsample of at most {bv['max_descriptors_per_image_for_kmeans']} descriptors per TRAIN image "
         f"was clustered with {bv['kmeans']}. Every descriptor of an image is assigned to its nearest word with our own vectorised Euclidean assignment and the word histogram is L1-normalised. "
         f"The vocabulary size was chosen on VAL from {bv['vocab_sizes_tried']} using 1-NN accuracy (Table 1.2b): {bv['vocabulary_size']} words."
     )
@@ -140,7 +145,7 @@ def main() -> None:
         source = f"We used {mi['package']} {mi['version']} ({mi['function']}). "
     else:
         source = (
-            "The reference method is mrmr_classif from the mrmr_selection package, version 0.2.8, with its default settings. Windows Application Control blocked the package's compiled "
+            "The reference method is mrmr_classif from the mrmr_selection package [10], version 0.2.8, which implements minimum redundancy, maximum relevance selection [9], with its default settings. Windows Application Control blocked the package's compiled "
             "dependencies on the experiment laptop, so the results come from our own NumPy implementation of the same algorithm (cse480.selection.mrmr_fcq). "
         )
         if (T / "mrmr_library_check.json").exists():
@@ -187,7 +192,7 @@ def main() -> None:
 
     # ------------------------------------------------------------------ results
     r.h1("6. Results")
-    r.h2("Table 1.1: preprocessing")
+    r.h2("6.1 Preprocessing (Table 1.1)")
     cols = ["variant", "val_acc_1nn_handcrafted", "val_acc_1nn_colour", "val_acc_1nn_lbp", "val_acc_1nn_glcm", "val_acc_1nn_hog", "n_features", "total_ms_per_image"]
     r.table(t11[cols].rename(columns={"val_acc_1nn_handcrafted": "VAL acc (all handcrafted)", "val_acc_1nn_colour": "colour", "val_acc_1nn_lbp": "LBP", "val_acc_1nn_glcm": "GLCM", "val_acc_1nn_hog": "HOG", "total_ms_per_image": "ms/image"}), "1.1: 1-NN VAL accuracy for one preprocessing change at a time (descriptor and classifier fixed).", float_fmt="{:.3f}")
     r.figure("fig_1_preprocessing_val_acc", "1-NN VAL accuracy of all handcrafted features for each preprocessing variant.", note="All variants lie within about two accuracy points (15 of the 736 VAL images), so preprocessing is a minor factor compared with the choice of features. Normalisation and the median filter are the only steps clearly above the baseline; both smaller resolutions and the two linear smoothing filters are below it.")
@@ -214,10 +219,11 @@ def main() -> None:
     for step, note in steps.items():
         r.figure(f"fig_1_pre_{step}", f"Example images and grey histograms before and after '{step}'.", width_cm=14, note=note)
 
-    r.h2("Table 1.2: feature sets")
+    r.h2("6.2 Feature sets (Table 1.2)")
     cols = ["feature_set", "n_features", "val_acc_1nn", "test_acc_1nn", "test_f1_1nn", "knn_K", "knn_metric", "val_acc_knn", "test_acc_knn", "test_f1_knn"]
-    r.table(t12[cols], "1.2: feature count, 1-NN and tuned K-NN accuracy and macro-F1 on VAL and TEST per feature set.")
-    r.table(t12b, "1.2b: BoVW vocabulary size chosen on VAL (1-NN).", note="A vocabulary of 200 words is best. With 100 words different local patterns share a word; with 500 the histograms of single images become sparse and the distances noisy. All three values are low and close together, so vocabulary size is not what limits BoVW.")
+    short12 = ["feature set", "features", "1-NN VAL", "1-NN TEST", "1-NN F1", "K", "distance", "K-NN VAL", "K-NN TEST", "K-NN F1"]
+    r.table(t12[cols].set_axis(short12, axis=1), "1.2: feature count, 1-NN and tuned K-NN accuracy and macro-F1 on VAL and TEST per feature set.")
+    r.table(t12b.set_axis(["vocabulary", "1-NN VAL", "k-means s", "encoding ms/image"], axis=1), "1.2b: BoVW vocabulary size chosen on VAL (1-NN).", note="A vocabulary of 200 words is best. With 100 words different local patterns share a word; with 500 the histograms of single images become sparse and the distances noisy. All three values are low and close together, so vocabulary size is not what limits BoVW.")
     r.p(
         f"Interpretation. The ranking is stable across VAL and TEST and across 1-NN and K-NN: backbone ({fmt_pct(bb_row['test_acc_knn'])}) >> ALL ({fmt_pct(all_row['test_acc_knn'])}) > "
         f"handcrafted ({fmt_pct(hc_row['test_acc_knn'])}) > BoVW ({fmt_pct(bovw_row['test_acc_knn'])}). Among the handcrafted families, "
@@ -239,7 +245,7 @@ def main() -> None:
     r.table(glcm.rename(columns=lambda c: c.rsplit("_", 1)[-1]), "1.2c: GLCM statistics (distance 1, angle 0) for the same example images.", float_fmt="{:.3f}", note="The Bengal image has by far the highest contrast (0.889) and entropy and the lowest correlation, caused by the striped coat and the vertical carpet pattern. The smooth Abyssinian image has the lowest contrast (0.124). The statistics measure texture strength well, but one image per breed cannot show that they identify the breed.")
     r.figure("fig_1_hog_lbp_keypoints", "Example images with LBP code image, HOG cell histograms and the 100 strongest SIFT keypoints.", note="LBP responds to fine texture everywhere, including the background; HOG keeps the coarse outline of ears, face and body; SIFT keypoints gather on eyes, ears and coat markings but also on background clutter. None of the three knows where the pet is, which limits all of them.")
 
-    r.h2("Table 1.3: K-NN grid")
+    r.h2("6.3 K-NN grid (Table 1.3)")
     piv = t13.pivot_table(index="feature_set", columns=["metric", "K"], values="val_acc").reset_index()
     piv.columns = ["feature_set"] + [f"{m[:3]} K={k}" for m, k in piv.columns[1:]]
     chosen = t13[t13["chosen"]][["feature_set", "K", "metric", "val_acc", "test_acc"]].rename(columns={"K": "chosen K", "metric": "chosen metric", "val_acc": "VAL acc", "test_acc": "TEST acc (once)"})
@@ -256,7 +262,7 @@ def main() -> None:
         "K = 15 is the edge of the grid, so an even larger K might help those three sets."
     )
 
-    r.h2("Table 1.4: feature selection")
+    r.h2("6.4 Feature selection (Table 1.4)")
     cols = ["k", "selection_seconds", "val_acc_1nn", "test_acc_1nn", "knn_setting", "val_acc_knn", "test_acc_knn", "test_f1_knn", "n_handcrafted", "n_backbone", "n_bovw", "n_colour", "n_lbp", "n_glcm", "n_hog", "n_phog"]
     short14 = {"selection_seconds": "sel. s", "val_acc_1nn": "1-NN VAL", "test_acc_1nn": "1-NN TEST", "knn_setting": "K-NN", "val_acc_knn": "K-NN VAL", "test_acc_knn": "K-NN TEST", "test_f1_knn": "K-NN F1", "n_handcrafted": "hand", "n_backbone": "back", "n_bovw": "bovw", "n_colour": "col", "n_lbp": "lbp", "n_glcm": "glcm", "n_hog": "hog", "n_phog": "phog"}
     r.table(t14[cols].rename(columns=short14), f"1.4: mRMR on ALL for k in {{20, 50, 100}}; classifier = K-NN setting chosen for ALL (K={knn_choice['all']['K']}, {knn_choice['all']['metric']}); chosen k = {mrmr['chosen_k']}.", float_fmt="{:.3f}", font_pt=7)
@@ -277,7 +283,7 @@ def main() -> None:
         "Selection takes under one second for every k; it grows with k because each greedy step computes the correlations with the newly added feature."
     )
 
-    r.h2("Table 1.5: cost")
+    r.h2("6.5 Cost (Table 1.5)")
     cost = t15.drop(columns="hardware").copy()
     cost["n_features"] = cost["n_features"].map(lambda v: "" if pd.isna(v) else str(int(v)))
     cost["item"] = cost["item"].str.replace(" (mean over feature sets)", "", regex=False)
@@ -306,8 +312,22 @@ def main() -> None:
 
     # ------------------------------------------------------------------ contributions
     r.h1("8. Individual contributions")
-    r.table(pd.DataFrame(members)[["name", "id", "contributions"]], "1.7: who did what.")
-    r.p("Every member can explain and modify any part of the code; the demonstration notebook notebooks/demo_reproduce_table_1_2.ipynb reproduces Table 1.2 from the cached features in a few minutes.")
+    r.contributions("1.7", ai_reference=11)
+    r.references(
+        [
+            "Ain Shams University, CSE480 Machine Vision, project description, Fall 2026.",
+            "O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, \"Cats and dogs,\" CVPR, 2012.",
+            "T. Ojala, M. Pietikainen and T. Maenpaa, \"Multiresolution gray-scale and rotation invariant texture classification with local binary patterns,\" IEEE TPAMI, 24(7), 2002.",
+            "R. M. Haralick, K. Shanmugam and I. Dinstein, \"Textural features for image classification,\" IEEE Trans. SMC, 3(6), 1973.",
+            "N. Dalal and B. Triggs, \"Histograms of oriented gradients for human detection,\" CVPR, 2005.",
+            "H. Touvron et al., \"Training data-efficient image transformers and distillation through attention,\" ICML, 2021.",
+            "D. G. Lowe, \"Distinctive image features from scale-invariant keypoints,\" IJCV, 60(2), 2004.",
+            "G. Csurka et al., \"Visual categorization with bags of keypoints,\" ECCV Workshop on Statistical Learning in Computer Vision, 2004.",
+            "C. Ding and H. Peng, \"Minimum redundancy feature selection from microarray gene expression data,\" J. Bioinformatics and Computational Biology, 3(2), 2005.",
+            "mrmr_selection, Python package, version 0.2.8.",
+            "AI assistance: Claude (Anthropic) was used for code and report preparation.",
+        ]
+    )
 
     docx, pdf = r.save("milestone1_report")
     print("written", docx, pdf)

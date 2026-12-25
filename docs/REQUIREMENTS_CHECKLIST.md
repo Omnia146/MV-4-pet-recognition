@@ -95,6 +95,6 @@ Every line maps to a spec item. Tick when the code, the result file, and the rep
 - [x] Report PDF per milestone in `report/` with sections: Summary (1 page), Data and splits, Methods, Network architectures, Protocol, Results (each table/figure + one paragraph), Discussion, Individual contributions
 - [x] Demonstration notebook reproducing one table in a few minutes
 - [x] Cover page and member names in both reports (report/team.json)
-- [ ] Individual contributions: each member writes what they did in report/team.json, then re-run the report scripts
+- [ ] Individual contributions: draft split in report/team.json; each member confirms or corrects their row, then set contributions_confirmed to true and re-run the report scripts
 
 

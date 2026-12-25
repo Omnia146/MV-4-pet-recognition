@@ -21,7 +21,6 @@ def team():
 
 def main() -> None:
     info = team()
-    members = info["members"]
     splits = load_json("splits_info")
     t21 = pd.read_csv(T / "table_2_1_classifiers.csv")
     trials = pd.read_csv(T / "table_2_1_trials.csv")
@@ -42,7 +41,13 @@ def main() -> None:
     knn_row = t21[~t21["model"].isin(NAMES)].iloc[0]
     tuned = t24[t24["chosen"]].iloc[0]
 
-    r = Report("Oxford-IIIT Pet Recognition", "Advanced Classification and Segmentation", "Milestone 2 Report", info)
+    config = rs["config"]
+    r = Report("Oxford-IIIT Pet Recognition", "Advanced Classification and Segmentation", "Milestone 2 Report", info, abstract=(
+        "This report extends the breed recognition of Milestone 1 on the Oxford-IIIT Pet dataset with fine-tuned deep networks and pixel-level segmentation. Three ImageNet networks (ResNet-50, Swin-Tiny and ConvNeXt-Tiny) "
+        f"were fine-tuned with one shared recipe, and the best was tuned with a random search of {len(t24)} trials. The tuned {NAMES[rs['model']]} reaches {fmt_pct(rs['test']['accuracy'])} test accuracy, against {fmt_pct(knn_row['test_acc'])} for the best nearest-neighbour "
+        f"classifier of Milestone 1. For segmentation, a U-Net reaches a mean IoU of {sem['test']['mean_iou']:.3f} and a Mask R-CNN a mask AP of {ins['test']['mask_ap']:.3f}; on the same images both give practically equal pet masks "
+        f"(IoU {cmp_['mean_iou_unet']:.3f} and {cmp_['mean_iou_maskrcnn']:.3f}). All training was done on one laptop GPU with 4 GB of memory."
+    ))
 
     # ------------------------------------------------------------------ summary
     r.h1("1. Summary")
@@ -68,12 +73,13 @@ def main() -> None:
             ),
         ]
     )
+    r.repository("Code, results and both reports are available at")
     r.page_break()
 
     # ------------------------------------------------------------------ data
     r.h1("2. Data and splits")
     r.p(
-        f"Same dataset and index files as Milestone 1 (splits/train.txt, val.txt, test.txt; {splits['sizes']['train']} / {splits['sizes']['val']} / {splits['sizes']['test']} images, stratified by breed, seed {SEED}). "
+        f"Same dataset [2] and index files as Milestone 1 (splits/train.txt, val.txt, test.txt; {splits['sizes']['train']} / {splits['sizes']['val']} / {splits['sizes']['test']} images, stratified by breed, seed {SEED}). "
         "Classification uses the breed label; both segmentation models use the trimap PNGs (1 = pet, 2 = background, 3 = border). For speed, a cached copy of every image with the shorter side resized to 256 "
         "is used by the classification data loaders (data/cache_256); segmentation reads the originals."
     )
@@ -84,26 +90,26 @@ def main() -> None:
     r.h2("3.1 Fine-tuned classifiers (shared recipe)")
     r.bullets(
         [
-            "Networks (torchvision ImageNet weights): ResNet-50 (IMAGENET1K_V2), Swin-Tiny (IMAGENET1K_V1), ConvNeXt-Tiny (IMAGENET1K_V1). The original head is replaced by Dropout(p) -> Linear(features, 37).",
+            "Networks (torchvision ImageNet weights): ResNet-50 [3] (IMAGENET1K_V2), Swin-Tiny [4] (IMAGENET1K_V1), ConvNeXt-Tiny [5] (IMAGENET1K_V1). The original head is replaced by Dropout(p) -> Linear(features, 37).",
             f"Augmentation: RandomResizedCrop(224, scale (0.6, 1)), horizontal flip, colour jitter (0.3, 0.3, 0.3, 0.05) scaled by aug_strength = {sr['aug_strength']}; evaluation uses a plain resize to 224x224. ImageNet normalisation everywhere.",
-            f"Loss: cross-entropy with label smoothing {sr['label_smoothing']}. Optimiser: AdamW, weight decay {sr['weight_decay']}, the new head at {sr['head_lr_mult']}x the body learning rate, {sr['warmup_epochs']} warm-up epoch then cosine decay, gradient clipping at 5, mixed precision.",
+            f"Loss: cross-entropy with label smoothing {sr['label_smoothing']}. Optimiser: AdamW [6], weight decay {sr['weight_decay']}, the new head at {sr['head_lr_mult']}x the body learning rate, {sr['warmup_epochs']} warm-up epoch then cosine decay, gradient clipping at 5, mixed precision.",
             f"Budget: {sr['epochs']} epochs, batch {sr['batch_size']}, early stopping when VAL accuracy has not improved for {sr['patience']} epochs; the best VAL epoch is kept. Seed {sr['seed']}.",
-            f"Trials per model: {len(cls_sum['trials_per_model'])} (learning rate x frozen stages: {cls_sum['trials_per_model']}), well under the limit of 8. Each network is split into 5 stages (stem + 4 resolution stages); freeze_stages counts frozen stages from the input. Frozen BatchNorm layers keep their running statistics.",
+            f"Trials per model: {len(cls_sum['trials_per_model'])} (learning rate / frozen stages: {', '.join(f"{v['lr']:g} / {v['freeze_stages']}" for v in cls_sum['trials_per_model'])}), well under the limit of 8. Each network is split into 5 stages (stem + 4 resolution stages); freeze_stages counts frozen stages from the input. Frozen BatchNorm layers keep their running statistics.",
         ]
     )
     r.h2("3.2 Hyper-parameter tuning of the best classifier")
     r.p(
-        f"Random search (seed {SEED}) of {len(t24)} trials on {NAMES[rs['model']]} over: " + "; ".join(f"{k}: {v}" for k, v in rs["search_space"].items())
+        f"Random search [7] (seed {SEED}) of {len(t24)} trials on {NAMES[rs['model']]} over: " + "; ".join(f"{k} " + (f"one of {v[1]}" if v[0] == "choice" else f"{v[1]:g} to {v[2]:g} ({'log-uniform' if v[0] == 'loguniform' else v[0]})") for k, v in rs["search_space"].items())
         + ". Each trial trains with the shared recipe for 10 epochs (patience 3) and is scored by its best VAL accuracy; the best trial is evaluated once on TEST."
     )
     r.h2("3.3 Semantic segmentation")
     r.p(
-        f"U-Net (segmentation_models_pytorch) with an ImageNet-pretrained ResNet-34 encoder and a randomly initialised decoder and 3-class head. Images are resized to 256x256 (bilinear) and masks with nearest-neighbour interpolation; "
+        f"U-Net [8] (segmentation_models_pytorch) with an ImageNet-pretrained ResNet-34 encoder and a randomly initialised decoder and 3-class head. Images are resized to 256x256 (bilinear) and masks with nearest-neighbour interpolation; "
         f"random horizontal flips. Pixel-wise cross-entropy, AdamW, cosine schedule, batch {sem['chosen']['batch_size']}, mixed precision. Learning rate chosen on VAL mean IoU from {sem['lrs_tried']} with a budget of {sem['chosen']['epochs']} epochs and patience {sem['chosen']['patience']}: lr = {sem['chosen']['lr']:g}, best epoch {t22.iloc[-1]['best_epoch']:.0f}."
     )
     r.h2("3.4 Instance segmentation")
     r.p(
-        f"torchvision maskrcnn_resnet50_fpn with COCO weights; the box and mask predictors are replaced by 2-class heads (pet + background). Targets from the trimap: the instance mask is the set of pet pixels (trimap 1); "
+        f"Mask R-CNN [9] (torchvision maskrcnn_resnet50_fpn) with COCO [10] weights; the box and mask predictors are replaced by 2-class heads (pet + background). Targets from the trimap: the instance mask is the set of pet pixels (trimap 1); "
         f"border pixels are {'merged into' if ins['merge_border'] else 'NOT merged into'} the mask, so the target equals the semantic model's pet class; the box is the mask's bounding box. "
         f"The built-in multi-task loss (RPN objectness + box regression, classification, box regression, mask BCE) is minimised with SGD (momentum {ins['chosen']['momentum']}, weight decay {ins['chosen']['weight_decay']}), warm-up then cosine, batch {ins['chosen']['batch_size']}, "
         f"images resized internally to a 512-pixel shorter side to fit the 4 GB GPU. Learning rate chosen on VAL mask AP from {ins['lrs_tried']} with {ins['chosen']['epochs']} epochs and patience {ins['chosen']['patience']}: lr = {ins['chosen']['lr']}. AP is computed with torchmetrics MeanAveragePrecision (COCO protocol)."
@@ -132,7 +138,7 @@ def main() -> None:
 
     # ------------------------------------------------------------------ results
     r.h1("6. Results")
-    r.h2("Table 2.1: classifiers")
+    r.h2("6.1 Classifiers (Table 2.1)")
     cols = ["model", "lr", "freeze_stages", "val_acc", "val_f1", "test_acc", "test_f1", "parameters", "trainable_parameters", "size_MB", "train_seconds", "epochs_run", "inference_ms_per_image"]
     whole = lambda v: "" if pd.isna(v) else f"{v:.0f}"  # noqa: E731
     million = lambda v: "" if pd.isna(v) or v == 0 else f"{v / 1e6:.1f}"  # noqa: E731
@@ -171,7 +177,7 @@ def main() -> None:
         "All three are similar in size (24 to 28 M parameters); inference takes 3.5 to 5.1 ms per image, with ResNet-50 the fastest."
     )
 
-    r.h2("Table 2.4: hyper-parameter tuning")
+    r.h2("6.2 Hyper-parameter tuning (Table 2.4)")
     show = t24.drop(columns=["epochs_run", "test_acc", "test_f1"]).copy()
     show["lr"] = show["lr"].map(sci)
     show["weight_decay"] = show["weight_decay"].map(sci)
@@ -193,12 +199,12 @@ def main() -> None:
     r.figure(f"fig_2_curves_{rs['model']}_tuned", "Training and validation curves of the chosen trial.", width_cm=14, note="The low learning rate starts more slowly but passes 95% VAL accuracy in the second epoch and peaks at epoch 8. Without label smoothing the training loss goes almost to zero, and the VAL loss stays flat instead of rising, so there is no harmful over-fitting.")
     r.figure(f"fig_2_confusion_{rs['model']}_tuned", "Confusion matrix on TEST of the tuned classifier.", width_cm=12, note="The tuned model makes 212 errors against 215 before tuning, a difference of three images. The hard pairs are unchanged (pit bull predicted as Staffordshire 23, Ragdoll as Birman 16), so tuning did not solve the fine-grained confusions.")
     r.p(
-        f"Interpretation. The chosen setting is {json.dumps({k: rs['config'][k] for k in rs['search_space']})}: VAL {fmt_pct(rs['val']['accuracy'])}, TEST {fmt_pct(rs['test']['accuracy'])} (macro-F1 {rs['test']['macro_f1']:.3f}). "
+        f"Interpretation. The chosen setting is {', '.join(f'{k} = {config[k]:.3g}' for k in rs['search_space'])}: VAL {fmt_pct(rs['val']['accuracy'])}, TEST {fmt_pct(rs['test']['accuracy'])} (macro-F1 {rs['test']['macro_f1']:.3f}). "
         "The per-hyper-parameter scatter plots show which knobs matter: the learning rate dominates (too high a value damages the pretrained features), and no other hyper-parameter has a clear effect of its own. "
         "The best trial only equals the fixed recipe on VAL and is three TEST images better, which is within noise: 30 trials confirmed the recipe rather than improving it, as expected when the pretrained network is already strong."
     )
 
-    r.h2("Table 2.2: semantic segmentation")
+    r.h2("6.3 Semantic segmentation (Table 2.2)")
     tried = t22[t22["val_miou"].notna()]
     r.table(pd.DataFrame({"learning rate": tried["lr"].map(sci), "epoch budget": tried["epochs_budget"].map(whole), "best epoch": tried["best_epoch"].map(whole), "VAL mean IoU": tried["val_miou"], "training s": tried["train_seconds"].map(whole)}), "2.2a: U-Net settings tried on VAL.", float_fmt="{:.4f}", font_pt=8)
     metrics = {"mean IoU": "mean_iou", "IoU pet": "iou_pet", "IoU background": "iou_background", "IoU border": "iou_border", "pixel accuracy": "pixel_accuracy", "inference ms/image": "inference_ms_per_image"}
@@ -211,7 +217,7 @@ def main() -> None:
         "Learning rates in the tried range behave similarly thanks to the pretrained encoder: 1e-4 and 3e-4 are practically tied on VAL (0.8062 and 0.8066) and 1e-3 is about one point lower. Typical failures are thin limbs, tails and fur against similar-coloured backgrounds."
     )
 
-    r.h2("Table 2.3: instance segmentation")
+    r.h2("6.4 Instance segmentation (Table 2.3)")
     tried = t23[t23["epochs_run"].notna()]
     r.table(pd.DataFrame({"learning rate": tried["lr"].map(sci), "epoch budget": tried["epochs_budget"].map(whole), "best epoch": tried["best_epoch"].map(whole), "VAL mask AP": tried["val_mask_ap"], "training s": tried["train_seconds"].map(whole)}), "2.3a: Mask R-CNN settings tried on VAL.", float_fmt="{:.4f}", font_pt=8)
     metrics = {"box AP at IoU 0.5": "box_ap50", "box AP 0.5:0.95": "box_ap", "mask AP at IoU 0.5": "mask_ap50", "mask AP 0.5:0.95": "mask_ap", "inference ms/image": "inference_ms_per_image"}
@@ -229,7 +235,7 @@ def main() -> None:
         "Mask R-CNN's structural advantage is that it also returns a box and a score and would separate several pets in one image, which the semantic model cannot do."
     )
 
-    r.h2("Accuracy versus cost, both milestones")
+    r.h2("6.5 Accuracy versus cost, both milestones")
     r.figure("fig_2_accuracy_vs_cost_all", "TEST accuracy versus inference cost (ms per image) for every configuration of both milestones.")
     r.p(
         "Interpretation. Milestone 1 configurations occupy the cheap, low-accuracy corner (except the backbone + K-NN, which is already competitive at a few milliseconds per image), "
@@ -249,8 +255,22 @@ def main() -> None:
     )
 
     r.h1("8. Individual contributions")
-    r.table(pd.DataFrame(members)[["name", "id", "contributions"]], "2.6: who did what.")
-    r.p("Every member can explain and modify any part of the code. The demonstration notebook of Milestone 1 reproduces Table 1.2 in a few minutes; the Milestone 2 checkpoints in checkpoints/ allow every TEST number of Tables 2.1 to 2.4 to be recomputed with scripts/m2_eval_checkpoints.py.")
+    r.contributions("2.6", ai_reference=11)
+    r.references(
+        [
+            "Ain Shams University, CSE480 Machine Vision, project description, Fall 2026.",
+            "O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, \"Cats and dogs,\" CVPR, 2012.",
+            "K. He, X. Zhang, S. Ren and J. Sun, \"Deep residual learning for image recognition,\" CVPR, 2016.",
+            "Z. Liu et al., \"Swin Transformer: hierarchical vision transformer using shifted windows,\" ICCV, 2021.",
+            "Z. Liu et al., \"A ConvNet for the 2020s,\" CVPR, 2022.",
+            "I. Loshchilov and F. Hutter, \"Decoupled weight decay regularization,\" ICLR, 2019.",
+            "J. Bergstra and Y. Bengio, \"Random search for hyper-parameter optimization,\" JMLR, 13, 2012.",
+            "O. Ronneberger, P. Fischer and T. Brox, \"U-Net: convolutional networks for biomedical image segmentation,\" MICCAI, 2015.",
+            "K. He, G. Gkioxari, P. Dollar and R. Girshick, \"Mask R-CNN,\" ICCV, 2017.",
+            "T.-Y. Lin et al., \"Microsoft COCO: common objects in context,\" ECCV, 2014.",
+            "AI assistance: Claude (Anthropic) was used for code and report preparation.",
+        ]
+    )
 
     docx, pdf = r.save("milestone2_report")
     print("written", docx, pdf)
