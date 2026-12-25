@@ -1,0 +1,19 @@
+{
+  "package": "mrmr_selection",
+  "version": "0.2.8",
+  "per_k": {
+    "20": {
+      "common_features": 20,
+      "same_order": true
+    },
+    "50": {
+      "common_features": 50,
+      "same_order": true
+    },
+    "100": {
+      "common_features": 100,
+      "same_order": true
+    }
+  },
+  "identical": true
+}

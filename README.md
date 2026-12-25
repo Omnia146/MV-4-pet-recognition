@@ -2,6 +2,9 @@
 
 Ain Shams University, Faculty of Engineering, Mechatronics Department.
 
+**Team PawSight (No. 6):** Nouran Mohamed Shaker, Omnia Raafat Sweed Awad Abo Sweed, Seif Hosny Ahmed Alsaid, Hany Rafat Talaat Beshir.
+Submitted to Dr Hossam Eldin Hassan and Eng. Sara Abdelaziz.
+
 Two milestones on the Oxford-IIIT Pet dataset (37 breeds, 7,349 images, trimap masks):
 
 - **Milestone 1** (tag `m1-final`): handcrafted features (colour stats, LBP, GLCM, HOG) written from scratch, a frozen
@@ -34,7 +37,7 @@ Full tables and figures are in `results/`, the reports in `report/`.
 | `results/tables/` | every required table as CSV plus JSON summaries and confusion matrices |
 | `results/figures/` | every required figure as PNG (architecture diagrams are `fig_arch_*`) |
 | `notebooks/` | `demo_reproduce_table_1_2.ipynb` reproduces Table 1.2 from the cached features in about 10 s |
-| `report/` | `milestone1_report.pdf`, `milestone2_report.pdf` (+ .docx) and `team.json` (member names for the contributions section) |
+| `report/` | `milestone1_report.pdf`, `milestone2_report.pdf` (+ .docx), `team.json` (cover page details, members and contributions) and `assets/` (cover logos) |
 | `scripts/` | `m1_01` .. `m1_06`, `m2_01` .. `m2_06`, `report_m1`, `report_m2`, `run_m1.ps1`, `run_m2.ps1`, `setup_env.ps1` |
 | `data/` | dataset (git-ignored) |
 | `checkpoints/` | trained models (git-ignored) |
@@ -42,12 +45,12 @@ Full tables and figures are in `results/`, the reports in `report/`.
 ## Setup and reproduction
 
 ```powershell
-.\scripts\setup_env.ps1          # venv + PyTorch CUDA + requirements (see note on long paths inside)
+.\scripts\setup_env.ps1          # venv + PyTorch CUDA + requirements + this package (see note on long paths inside)
 .\scripts\run_m1.ps1             # ~30 min on a laptop: splits -> preprocessing study -> features -> K-NN -> mRMR -> cost -> report
 .\scripts\run_m2.ps1             # ~6 h on an RTX 3050 Ti: classifiers -> random search -> U-Net -> Mask R-CNN -> report
 ```
 
-Edit `report/team.json` with the real member names and contributions, then re-run `scripts/report_m1.py` and
+The cover page and the contributions table are filled from `report/team.json`. After editing it, re-run `scripts/report_m1.py` and
 `scripts/report_m2.py` to refresh the reports.
 
 ## Protocol (applies everywhere)
@@ -62,6 +65,8 @@ Edit `report/team.json` with the real member names and contributions, then re-ru
   the stratified split and the mRMR criterion have in-house NumPy implementations (`cse480.clustering`, `cse480.data.stratified_split`,
   `cse480.selection.mrmr_fcq`). `cse480.selection.run_mrmr` uses the `mrmr_selection` library whenever it can be imported and
   records which implementation produced the result. Run notebooks with `python -m nbconvert --execute`.
+- The library was later run on a second computer: it selects exactly the same features in the same order for k = 20, 50 and 100
+  (`scripts/m1_05b_check_mrmr_library.py`, result in `results/tables/mrmr_library_check.json`).
 - The repository must live in a short path: pip cannot install into a deep folder on Windows without long-path support.
 
 See `docs/REQUIREMENTS_CHECKLIST.md` for the spec-to-deliverable mapping.

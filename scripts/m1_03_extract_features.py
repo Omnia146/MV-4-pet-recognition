@@ -140,7 +140,7 @@ def extract_bovw() -> dict:
         "vocabulary_size": best_k,
         "vocab_sizes_tried": list(VOCAB_SIZES),
         "max_descriptors_per_image_for_kmeans": MAX_DESC_PER_IMAGE,
-        "kmeans": "sklearn MiniBatchKMeans, batch 4096, n_init 3, seed 42, fitted on TRAIN descriptors only",
+        "kmeans": "our own NumPy k-means (k-means++ seeding, Lloyd iterations, n_init 3, at most 100 iterations, at most 200,000 descriptors, seed 42), fitted on TRAIN descriptors only",
         "encoding": "nearest word by Euclidean distance, L1-normalised histogram",
         "seconds_per_image": sift_time["train"] + t_enc,
         "sift_seconds_per_image": sift_time["train"],

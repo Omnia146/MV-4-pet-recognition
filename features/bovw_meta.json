@@ -7,7 +7,7 @@
     500
   ],
   "max_descriptors_per_image_for_kmeans": 200,
-  "kmeans": "sklearn MiniBatchKMeans, batch 4096, n_init 3, seed 42, fitted on TRAIN descriptors only",
+  "kmeans": "our own NumPy k-means (k-means++ seeding, Lloyd iterations, n_init 3, at most 100 iterations, at most 200,000 descriptors, seed 42), fitted on TRAIN descriptors only",
   "encoding": "nearest word by Euclidean distance, L1-normalised histogram",
   "seconds_per_image": 0.011802895855977191,
   "sift_seconds_per_image": 0.011316123403532954,

@@ -94,6 +94,7 @@ Every line maps to a spec item. Tick when the code, the result file, and the rep
 - [x] Repo: `src/`, `tests/`, `features/`, `results/`, `notebooks/`, `report/`; tags `m1-final`, `m2-final`
 - [x] Report PDF per milestone in `report/` with sections: Summary (1 page), Data and splits, Methods, Network architectures, Protocol, Results (each table/figure + one paragraph), Discussion, Individual contributions
 - [x] Demonstration notebook reproducing one table in a few minutes
-- [ ] Team of 5: contributions section needs member names and roles (fill report/team.json, re-run report scripts)
+- [x] Cover page and member names in both reports (report/team.json)
+- [ ] Individual contributions: each member writes what they did in report/team.json, then re-run the report scripts
 
 

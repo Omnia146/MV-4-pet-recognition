@@ -11,15 +11,18 @@ from pathlib import Path
 import pandas as pd
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.shared import Cm, Pt
 
 from .config import FIGURES_DIR, ROOT
+from .cover import add_cover
 
 REPORT_DIR = ROOT / "report"
+MAX_FIGURE_HEIGHT = Cm(18.5)  # leaves room for the caption and its paragraph on the same page
 
 
 class Report:
-    def __init__(self, title: str, subtitle: str, authors: list[str] | None = None):
+    def __init__(self, title: str, subtitle: str, report_name: str, team: dict):
         self.doc = Document()
         st = self.doc.styles["Normal"]
         st.font.name = "Calibri"
@@ -27,16 +30,7 @@ class Report:
         for s in self.doc.sections:
             s.left_margin = s.right_margin = Cm(2.0)
             s.top_margin = s.bottom_margin = Cm(2.0)
-        p = self.doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("AIN SHAMS UNIVERSITY - FACULTY OF ENGINEERING - MECHATRONICS ENGINEERING DEPARTMENT\nCSE480: Machine Vision, Fall 2026")
-        r.font.size = Pt(9)
-        self.doc.add_heading(title, level=0)
-        p = self.doc.add_paragraph(subtitle)
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        if authors:
-            p = self.doc.add_paragraph("Team: " + ", ".join(authors))
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        add_cover(self.doc, title, subtitle, report_name, team)
         self._fig = 0
         self._tab = 0
 
@@ -65,10 +59,11 @@ class Report:
         self.doc.add_page_break()
 
     # ------------------------------------------------------------------ tables / figures
-    def table(self, df: pd.DataFrame, caption: str, float_fmt: str = "{:.4f}", max_rows: int | None = None, font_pt: float = 8.0):
+    def table(self, df: pd.DataFrame, caption: str, float_fmt: str = "{:.4f}", max_rows: int | None = None, font_pt: float = 8.0, note: str | None = None):
         self._tab += 1
         cap = self.doc.add_paragraph()
         cap.add_run(f"Table {caption}").bold = True
+        cap.paragraph_format.keep_with_next = True
         if max_rows is not None and len(df) > max_rows:
             df = df.head(max_rows)
         df = df.copy()
@@ -91,19 +86,31 @@ class Report:
                 for par in cells[i].paragraphs:
                     for r in par.runs:
                         r.font.size = Pt(font_pt)
-        self.doc.add_paragraph()
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))  # repeat the header on every page
+        for row in t.rows:
+            row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        after = self.p(note or "")
+        after.paragraph_format.space_before = Pt(6 if note else 0)
 
-    def figure(self, name: str, caption: str, width_cm: float = 15.0):
+    def figure(self, name: str, caption: str, width_cm: float = 15.0, note: str | None = None):
         path = FIGURES_DIR / f"{name}.png" if not str(name).endswith(".png") else Path(name)
         if not path.exists():
             self.p(f"[missing figure {path.name}]")
             return
         self._fig += 1
-        self.doc.add_picture(str(path), width=Cm(width_cm))
-        self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        picture = self.doc.add_picture(str(path), width=Cm(width_cm))
+        if picture.height > MAX_FIGURE_HEIGHT:
+            picture.width = int(picture.width * MAX_FIGURE_HEIGHT / picture.height)
+            picture.height = MAX_FIGURE_HEIGHT
+        holder = self.doc.paragraphs[-1]
+        holder.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        holder.paragraph_format.keep_with_next = True  # never separate a figure from its caption
         cap = self.doc.add_paragraph()
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         cap.add_run(f"Figure {self._fig}. {caption}").italic = True
+        if note:
+            cap.paragraph_format.keep_with_next = True
+            self.p(note)
 
     # ------------------------------------------------------------------ output
     def save(self, stem: str) -> tuple[Path, Path | None]:

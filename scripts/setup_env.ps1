@@ -13,4 +13,7 @@ python -m pip install torch torchvision --index-url https://download.pytorch.org
 # Everything else.
 python -m pip install -r requirements.txt
 
+# The project package itself (src/cse480), so scripts, tests and the notebook can import it.
+python -m pip install --no-deps -e .
+
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"

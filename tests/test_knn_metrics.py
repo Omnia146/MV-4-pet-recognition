@@ -56,10 +56,16 @@ def test_knn_against_sklearn_reference():
     y = rng.integers(0, 5, size=200)
     Q = rng.normal(size=(40, 8)).astype(np.float32)
     for metric in ("euclidean", "cosine"):
-        ref = sk.KNeighborsClassifier(n_neighbors=5, metric=metric).fit(X, y).predict(Q)
+        model = sk.KNeighborsClassifier(n_neighbors=5, metric=metric).fit(X, y)
+        ref = model.predict(Q)
         ours = knn.knn_predict(X, y, Q, k=5, metric=metric, chunk=16)
-        # sklearn breaks ties differently; agreement must be very high but not necessarily perfect
-        assert (ref == ours).mean() >= 0.9
+        votes = np.stack([np.bincount(y[i], minlength=5) for i in model.kneighbors(Q, return_distance=False)])
+        winners = votes == votes.max(axis=1, keepdims=True)
+        untied = winners.sum(axis=1) == 1
+        assert untied.sum() >= 10
+        assert np.array_equal(ref[untied], ours[untied])  # a clear majority must give the same label
+        # sklearn breaks a tie by the smallest label, we by the nearest neighbour: ours must still be a winner
+        assert winners[np.arange(len(Q)), ours].all()
 
 
 def test_metrics():
